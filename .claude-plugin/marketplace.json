@@ -3,14 +3,14 @@
   "owner": { "name": "Gaznil", "url": "https://github.com/gaznilmuzammil12-prog" },
   "metadata": {
     "description": "Curated SEO skills for Claude — AI search, ecommerce, technical, international, local and measurement. One skill per purpose.",
-    "version": "1.0.0"
+    "version": "2.0.0"
   },
   "plugins": [
     {
       "name": "seo-skills-by-gaznil",
       "source": "./",
-      "description": "30 curated SEO skills with no overlapping purposes: AI search (GEO/AEO/LLMO), ecommerce SEO, hreflang, images, backlinks, local maps, rendering strategies, Search Console, CRO and more.",
-      "version": "1.0.0",
+      "description": "81 SEO and content skills: AI search (GEO/AEO/LLMO), technical, ecommerce, international, images, video, backlinks, local, Search Console, CRO and a full blog pipeline. One skill per purpose.",
+      "version": "2.0.0",
       "author": { "name": "Gaznil" },
       "keywords": ["seo","ai-seo","geo","aeo","llmo","technical-seo","ecommerce-seo","schema","backlinks","local-seo","hreflang","search-console","cro","marketing"]
     }
