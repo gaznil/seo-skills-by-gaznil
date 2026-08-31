@@ -1,0 +1,8 @@
+{
+  "name": "seo-skills-by-gaznil",
+  "version": "1.0.0",
+  "description": "A curated, no-overlap SEO skill set: AI search, ecommerce, international, images, backlinks, local, technical and measurement. One skill per purpose, no duplicates.",
+  "author": { "name": "Gaznil" },
+  "license": "MIT",
+  "keywords": ["seo", "ai-seo", "geo", "ecommerce", "technical-seo", "schema", "backlinks", "local-seo"]
+}
