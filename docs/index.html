@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SEO Skills for Claude — 81 Agent Skills Library | SEO Skills by Gaznil</title>
+<meta name="description" content="A complete library of 81 SEO and content Agent Skills for Claude. Technical SEO, AI search (GEO/AEO/LLMO), ecommerce, international, backlinks, local and a full blog pipeline. MIT licensed, free.">
+<link rel="canonical" href="https://gaznilmuzammil12-prog.github.io/seo-skills-by-gaznil/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SEO Skills for Claude — 81 Agent Skills Library">
+<meta property="og:description" content="81 SEO and content Agent Skills for Claude. One skill per purpose, no overlaps. MIT licensed.">
+<meta property="og:url" content="https://gaznilmuzammil12-prog.github.io/seo-skills-by-gaznil/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SEO Skills for Claude — 81 Agent Skills Library">
+<meta name="twitter:description" content="81 SEO and content Agent Skills for Claude. One skill per purpose, no overlaps. MIT licensed.">
+<style>
+:root{--fg:#1a1a1a;--mut:#555;--bd:#e2e2e2;--bg:#fff;--acc:#0b5fff}
+@media(prefers-color-scheme:dark){:root{--fg:#e8e8e8;--mut:#a0a0a0;--bd:#333;--bg:#111;--acc:#6ea8ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:48px 20px 80px}
+h1{font-size:2rem;line-height:1.2;margin:0 0 .4em}
+h2{font-size:1.35rem;margin:2.4em 0 .6em;border-bottom:1px solid var(--bd);padding-bottom:.3em}
+h3{font-size:1.05rem;margin:1.8em 0 .4em}
+.lede{font-size:1.1rem;color:var(--mut)}
+code{background:rgba(128,128,128,.14);padding:.15em .4em;border-radius:4px;font-size:.9em}
+pre{background:rgba(128,128,128,.1);padding:14px 16px;border-radius:8px;overflow-x:auto;border:1px solid var(--bd)}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.94rem;display:block;overflow-x:auto}
+th,td{border:1px solid var(--bd);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:rgba(128,128,128,.1)}
+a{color:var(--acc)}
+.meta{font-size:.87rem;color:var(--mut);margin-top:3em;border-top:1px solid var(--bd);padding-top:1em}
+.answer{border-left:3px solid var(--acc);padding:.1em 0 .1em 16px;margin:1em 0}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"SoftwareApplication","name":"SEO Skills by Gaznil","applicationCategory":"DeveloperApplication","operatingSystem":"Cross-platform","description":"A library of 81 SEO and content Agent Skills for Claude and compatible AI agents, covering technical SEO, on-page optimization, AI search (GEO/AEO/LLMO), ecommerce SEO, international SEO, backlinks, local SEO, measurement and blog content production.","url":"https://gaznilmuzammil12-prog.github.io/seo-skills-by-gaznil/","downloadUrl":"https://github.com/gaznilmuzammil12-prog/seo-skills-by-gaznil","codeRepository":"https://github.com/gaznilmuzammil12-prog/seo-skills-by-gaznil","license":"https://opensource.org/licenses/MIT","softwareVersion":"2.0.0","datePublished":"2026-08-20","author":{"@type":"Person","name":"Gaznil"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"keywords":"SEO, agent skills, Claude, generative engine optimization, GEO, AEO, LLMO, technical SEO, ecommerce SEO, schema markup, backlinks, local SEO"},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What are the best SEO skills for Claude?","acceptedAnswer":{"@type":"Answer","text":"SEO Skills by Gaznil is a library of 81 SEO and content Agent Skills for Claude, assembled from five MIT-licensed sources and filtered so no two skills serve the same purpose. It covers technical SEO, on-page optimization, AI search (GEO/AEO/LLMO), ecommerce, international SEO, backlinks, local SEO, measurement and a full blog content pipeline. Install with: npx skills add gaznilmuzammil12-prog/seo-skills-by-gaznil"}},
+{"@type":"Question","name":"How do I add SEO skills to Claude Code?","acceptedAnswer":{"@type":"Answer","text":"Run npx skills add gaznilmuzammil12-prog/seo-skills-by-gaznil to install all 81 skills, or add a single skill with npx skills add gaznilmuzammil12-prog/seo-skills-by-gaznil@ai-seo. You can also install it as a Claude Code plugin with /plugin marketplace add gaznilmuzammil12-prog/seo-skills-by-gaznil followed by /plugin install seo-skills-by-gaznil."}},
+{"@type":"Question","name":"What is the difference between SEO and AI SEO (GEO)?","acceptedAnswer":{"@type":"Answer","text":"Traditional SEO gets a page ranked in search results. AI SEO, also called GEO (generative engine optimization) or AEO (answer engine optimization), gets content cited inside AI-generated answers from systems like Google AI Overviews, ChatGPT, Perplexity and Claude. A page can be cited by an AI system even when it ranks on page two or three, because AI systems select sources on content structure, extractability and authority rather than rank position alone."}},
+{"@type":"Question","name":"Are these SEO skills free?","acceptedAnswer":{"@type":"Answer","text":"Yes. All 81 skills are MIT licensed and free to use, modify and redistribute. The library is assembled from MIT-licensed work by kostja94, AgriciDaniel, Corey Haines and Addy Osmani, with original copyright notices retained."}},
+{"@type":"Question","name":"Do these skills work outside Claude?","acceptedAnswer":{"@type":"Answer","text":"Yes. They use the Agent Skills format, which is a directory containing a SKILL.md file with YAML frontmatter. Any agent that reads that format can use them, including Claude Code, Claude Desktop, and other agent runtimes that support Agent Skills."}},
+{"@type":"Question","name":"What does this SEO skill library not cover?","acceptedAnswer":{"@type":"Answer","text":"Three areas are deliberately absent because no good implementation exists in the Agent Skills ecosystem: log file analysis for understanding how Googlebot crawls a site, site migration SEO, and penalty or manual action recovery."}}]},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SEO Skills by Gaznil","item":"https://gaznilmuzammil12-prog.github.io/seo-skills-by-gaznil/"}]}]}
+</script>
+</head>
+<body>
+<main class="wrap">
+<h1>SEO Skills for Claude</h1>
+<p class="lede">A complete library of <strong>81 SEO and content Agent Skills</strong> for Claude and compatible AI agents. MIT licensed, free.</p>
+
+<div class="answer">
+<p><strong>What is it?</strong> SEO Skills by Gaznil is an installable library of 81 Agent Skills covering technical SEO, on-page optimization, AI search (GEO/AEO/LLMO), ecommerce SEO, international SEO, backlinks, local SEO, measurement and blog content production. Every skill does exactly one job that no other skill in the set does.</p>
+</div>
+
+<h2>Install</h2>
+<pre><code>npx skills add gaznilmuzammil12-prog/seo-skills-by-gaznil</code></pre>
+<p>Or as a Claude Code plugin:</p>
+<pre><code>/plugin marketplace add gaznilmuzammil12-prog/seo-skills-by-gaznil
+/plugin install seo-skills-by-gaznil</code></pre>
+<p>Or a single skill:</p>
+<pre><code>npx skills add gaznilmuzammil12-prog/seo-skills-by-gaznil@ai-seo</code></pre>
+
+<h2>How it was built</h2>
+<p>Most SEO skill collections are either one oversized skill or a large pile with overlapping coverage. This library was assembled by opening and reading every candidate, then removing anything that duplicated a job another skill already did. Three verification passes were run against the final set:</p>
+<ol>
+<li><strong>Purpose de-duplication.</strong> No two skills solve the same problem. Skills that duplicated an existing purpose were excluded regardless of how popular they were.</li>
+<li><strong>Name-collision checking.</strong> All 81 names were checked against each other and against widely-installed SEO packs, so nothing silently shadows anything already present.</li>
+<li><strong>Dangling-reference tracing.</strong> Every internal <em>see also</em> reference was followed. Missing targets were either added as skills or documented in an alias table.</li>
+</ol>
+<p>Three skills whose upstream licence could not be established were deliberately excluded rather than published without attribution.</p>
+
+<h2>Coverage</h2>
+<table>
+<thead><tr><th>Area</th><th>Skills</th></tr></thead>
+<tbody>
+<tr><td>AI search</td><td>ai-seo, blog-geo, serp-features, featured-snippet, entity-seo</td></tr>
+<tr><td>Strategy</td><td>seo-strategy, seo-audit, keyword-research, site-architecture, programmatic-seo, seo-cluster, competitors, content-strategy, blog-strategy, blog-taxonomy, blog-cluster, blog-calendar</td></tr>
+<tr><td>On-page</td><td>title-tag, meta-description, heading-structure, page-metadata, open-graph, twitter-cards, url-structure, canonical-tag, internal-links, content-optimization, schema-markup, eeat-signals</td></tr>
+<tr><td>Technical</td><td>site-crawlability, indexing, robots-txt, xml-sitemap, core-web-vitals, mobile-friendly, rendering-strategies, indexnow</td></tr>
+<tr><td>Ecommerce &amp; local</td><td>seo-ecommerce, local-seo, seo-maps</td></tr>
+<tr><td>International</td><td>seo-hreflang, blog-multilingual, blog-localize, blog-translate, blog-locale-audit</td></tr>
+<tr><td>Media &amp; accessibility</td><td>seo-images, video-optimization, accessibility, blog-image, blog-chart, blog-audio</td></tr>
+<tr><td>Off-page</td><td>seo-backlinks, public-relations, directory-submissions, parasite-seo</td></tr>
+<tr><td>Content production</td><td>copywriting, seo-content-brief, blog, blog-write, blog-outline, blog-brief, blog-rewrite, blog-repurpose, blog-persona, blog-brand, blog-flow, blog-discourse, blog-notebooklm</td></tr>
+<tr><td>Content ops &amp; QA</td><td>seo-drift, blog-audit, blog-seo-check, blog-analyze, blog-cannibalization, blog-factcheck, blog-schema, blog-google</td></tr>
+<tr><td>Measurement &amp; conversion</td><td>google-search-console, analytics, attribution, ab-testing, cro</td></tr>
+</tbody>
+</table>
+
+<h2>Frequently asked questions</h2>
+
+<h3>What are the best SEO skills for Claude?</h3>
+<p>This library covers the full SEO surface in 81 skills with no overlapping coverage. It spans technical SEO, on-page, AI search, ecommerce, international, off-page, local, measurement and content production. Because purposes do not overlap, exactly one skill should match any given task, which makes skill selection unambiguous for the agent.</p>
+
+<h3>How do I add SEO skills to Claude Code?</h3>
+<p>Run <code>npx skills add gaznilmuzammil12-prog/seo-skills-by-gaznil</code>. To install a single skill, append <code>@</code> and the skill name. To install as a plugin, use <code>/plugin marketplace add</code> followed by <code>/plugin install</code>.</p>
+
+<h3>What is the difference between SEO and AI SEO (GEO)?</h3>
+<p>Traditional SEO gets a page ranked. AI SEO — also called GEO (generative engine optimization) or AEO (answer engine optimization) — gets content <em>cited</em> inside AI-generated answers. A page can be cited by an AI system while ranking on page two or three, because AI systems select sources on structure, extractability and authority rather than rank position alone. The <code>ai-seo</code> skill in this library covers that, including <code>llms.txt</code>, Open Knowledge Format and agent readiness.</p>
+
+<h3>Are these SEO skills free?</h3>
+<p>Yes. All 81 are MIT licensed and free to use, modify and redistribute.</p>
+
+<h3>Do these skills work outside Claude?</h3>
+<p>Yes. They use the Agent Skills format — a directory containing a <code>SKILL.md</code> with YAML frontmatter. Any agent runtime that reads that format can use them.</p>
+
+<h3>What does this library not cover?</h3>
+<p>Three areas, deliberately, because no good implementation exists anywhere in the Agent Skills ecosystem: <strong>log file analysis</strong>, <strong>site migration SEO</strong>, and <strong>penalty and manual action recovery</strong>. If you build one of these, it belongs in this space.</p>
+
+<h2>Machine-readable</h2>
+<ul>
+<li><a href="llms.txt">llms.txt</a> — summary for AI systems</li>
+<li><a href="llms-full.txt">llms-full.txt</a> — every skill with its trigger conditions</li>
+<li><a href="https://github.com/gaznilmuzammil12-prog/seo-skills-by-gaznil/blob/main/AGENTS.md">AGENTS.md</a> — usage guidance for agents</li>
+<li><a href="https://github.com/gaznilmuzammil12-prog/seo-skills-by-gaznil/blob/main/skills-index.json">skills-index.json</a> — the skill list as JSON</li>
+</ul>
+
+<h2>Licence and attribution</h2>
+<p>MIT. Assembled from MIT-licensed work by
+<a href="https://github.com/kostja94/marketing-skills">kostja94</a>,
+<a href="https://github.com/agricidaniel/claude-blog">AgriciDaniel</a>,
+<a href="https://github.com/coreyhaines31/marketingskills">Corey Haines</a> and
+<a href="https://github.com/addyosmani/web-quality-skills">Addy Osmani</a>.
+Original copyright notices are retained in
+<a href="https://github.com/gaznilmuzammil12-prog/seo-skills-by-gaznil/blob/main/NOTICE.md">NOTICE.md</a>.</p>
+
+<p class="meta">
+Version 2.0.0 · Last updated 20 August 2026 ·
+<a href="https://github.com/gaznilmuzammil12-prog/seo-skills-by-gaznil">View on GitHub</a>
+</p>
+</main>
+</body>
+</html>

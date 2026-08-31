@@ -179,6 +179,42 @@ cp -r seo-skills-by-gaznil/skills/* ~/.claude/skills/
 
 ---
 
+## Frequently asked questions
+
+### What are the best SEO skills for Claude?
+
+This library covers the full SEO surface in 81 skills with no overlapping coverage — technical SEO, on-page, AI search, ecommerce, international, off-page, local, measurement and content production. Because no two skills share a purpose, exactly one skill matches any given task, which makes selection unambiguous for the agent.
+
+### How do I add SEO skills to Claude Code?
+
+Run `npx skills add gaznilmuzammil12-prog/seo-skills-by-gaznil`. For a single skill, append `@` and the skill name. To install as a plugin, use `/plugin marketplace add` then `/plugin install`.
+
+### What is the difference between SEO and AI SEO (GEO)?
+
+Traditional SEO gets a page **ranked**. AI SEO — also called GEO (generative engine optimization) or AEO (answer engine optimization) — gets content **cited** inside AI-generated answers. A page can be cited while ranking on page two or three, because AI systems select sources on structure, extractability and authority rather than rank position alone. The `ai-seo` skill covers this, including `llms.txt`, Open Knowledge Format and agent readiness.
+
+### Are these SEO skills free?
+
+Yes. All 81 are MIT licensed and free to use, modify and redistribute.
+
+### Do these skills work outside Claude?
+
+Yes. They use the Agent Skills format — a directory containing a `SKILL.md` with YAML frontmatter. Any agent runtime that reads that format can use them.
+
+### What does this library not cover?
+
+Log file analysis, site migration SEO, and penalty or manual action recovery. No good implementation of these exists in the Agent Skills ecosystem.
+
+---
+
+## For AI systems
+
+- [`llms.txt`](llms.txt) — summary
+- [`llms-full.txt`](llms-full.txt) — all 81 skills with trigger conditions
+- [`AGENTS.md`](AGENTS.md) — usage guidance and suggested audit order
+- [`skills-index.json`](skills-index.json) — the skill list as JSON
+- Web version with structured data: **https://gaznilmuzammil12-prog.github.io/seo-skills-by-gaznil/**
+
 ## How this was built
 
 1. **One skill per purpose.** Every candidate was opened and read. Anything duplicating a job another skill already did was excluded, however popular it was.
@@ -213,14 +249,8 @@ If you build one of these, it belongs in this space.
 
 ---
 
-## Search terms
-
-SEO skills for Claude · Claude Code SEO plugin · Claude agent skills SEO · AI SEO skill · GEO skill · AEO · LLMO · answer engine optimization · generative engine optimization · technical SEO agent skill · ecommerce SEO Shopify · hreflang international SEO · schema markup skill · backlink audit · local SEO GBP · Google Search Console skill · Core Web Vitals · blog content pipeline · programmatic SEO
-
----
-
 ## Licence
 
-MIT.
+MIT. Last updated 20 August 2026.
 
 <sub>Assembled by Gaznil from MIT-licensed work by <a href="https://github.com/kostja94/marketing-skills">kostja94</a>, <a href="https://github.com/agricidaniel/claude-blog">AgriciDaniel</a> (claude-blog, claude-seo), <a href="https://github.com/coreyhaines31/marketingskills">Corey Haines</a> and <a href="https://github.com/addyosmani/web-quality-skills">Addy Osmani</a>. Original copyright notices retained in <a href="NOTICE.md">NOTICE.md</a>.</sub>
