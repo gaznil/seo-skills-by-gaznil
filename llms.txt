@@ -4,7 +4,7 @@
 
 Installs into Claude Code, Claude Desktop, and any agent that reads the Agent Skills format. MIT licensed. Free.
 
-Install: `npx skills add gaznilmuzammil12-prog/seo-skills-by-gaznil`
+Install: `npx skills add gaznil/seo-skills-by-gaznil`
 
 ## What makes it different
 
@@ -26,10 +26,10 @@ Most SEO skill collections are either a single oversized skill or a large pile w
 
 ## Links
 
-- Repository: https://github.com/gaznilmuzammil12-prog/seo-skills-by-gaznil
-- Full skill catalogue: https://github.com/gaznilmuzammil12-prog/seo-skills-by-gaznil#the-81-skills
-- Licence and attribution: https://github.com/gaznilmuzammil12-prog/seo-skills-by-gaznil/blob/main/NOTICE.md
-- Full context for AI systems: https://github.com/gaznilmuzammil12-prog/seo-skills-by-gaznil/blob/main/llms-full.txt
+- Repository: https://github.com/gaznil/seo-skills-by-gaznil
+- Full skill catalogue: https://github.com/gaznil/seo-skills-by-gaznil#the-81-skills
+- Licence and attribution: https://github.com/gaznil/seo-skills-by-gaznil/blob/main/NOTICE.md
+- Full context for AI systems: https://github.com/gaznil/seo-skills-by-gaznil/blob/main/llms-full.txt
 
 ## Not covered
 

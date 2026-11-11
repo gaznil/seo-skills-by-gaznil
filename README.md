@@ -13,26 +13,26 @@ Assembled from five MIT-licensed sources, then filtered so **no two skills do th
 **Claude Code plugin**
 
 ```bash
-/plugin marketplace add gaznilmuzammil12-prog/seo-skills-by-gaznil
+/plugin marketplace add gaznil/seo-skills-by-gaznil
 /plugin install seo-skills-by-gaznil
 ```
 
 **Skills CLI**
 
 ```bash
-npx skills add gaznilmuzammil12-prog/seo-skills-by-gaznil
+npx skills add gaznil/seo-skills-by-gaznil
 ```
 
 **One skill only**
 
 ```bash
-npx skills add gaznilmuzammil12-prog/seo-skills-by-gaznil@ai-seo
+npx skills add gaznil/seo-skills-by-gaznil@ai-seo
 ```
 
 **Manual**
 
 ```bash
-git clone https://github.com/gaznilmuzammil12-prog/seo-skills-by-gaznil.git
+git clone https://github.com/gaznil/seo-skills-by-gaznil.git
 cp -r seo-skills-by-gaznil/skills/* ~/.claude/skills/
 ```
 
@@ -187,7 +187,7 @@ This library covers the full SEO surface in 81 skills with no overlapping covera
 
 ### How do I add SEO skills to Claude Code?
 
-Run `npx skills add gaznilmuzammil12-prog/seo-skills-by-gaznil`. For a single skill, append `@` and the skill name. To install as a plugin, use `/plugin marketplace add` then `/plugin install`.
+Run `npx skills add gaznil/seo-skills-by-gaznil`. For a single skill, append `@` and the skill name. To install as a plugin, use `/plugin marketplace add` then `/plugin install`.
 
 ### What is the difference between SEO and AI SEO (GEO)?
 
@@ -213,7 +213,7 @@ Log file analysis, site migration SEO, and penalty or manual action recovery. No
 - [`llms-full.txt`](llms-full.txt) — all 81 skills with trigger conditions
 - [`AGENTS.md`](AGENTS.md) — usage guidance and suggested audit order
 - [`skills-index.json`](skills-index.json) — the skill list as JSON
-- Web version with structured data: **https://gaznilmuzammil12-prog.github.io/seo-skills-by-gaznil/**
+- Web version with structured data: **https://gaznil.github.io/seo-skills-by-gaznil/**
 
 ## How this was built
 

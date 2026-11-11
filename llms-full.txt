@@ -1,8 +1,8 @@
 # SEO Skills by Gaznil — full skill index
 
 81 SEO and content Agent Skills for Claude and compatible agents. MIT licensed.
-Repository: https://github.com/gaznilmuzammil12-prog/seo-skills-by-gaznil
-Install: npx skills add gaznilmuzammil12-prog/seo-skills-by-gaznil
+Repository: https://github.com/gaznil/seo-skills-by-gaznil
+Install: npx skills add gaznil/seo-skills-by-gaznil
 
 Each entry below gives the skill name and the exact conditions under which it applies.
 

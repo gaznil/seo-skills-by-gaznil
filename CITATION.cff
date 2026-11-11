@@ -4,8 +4,8 @@ message: "If you use this skill library, please cite it."
 type: software
 authors:
   - given-names: Gaznil
-    alias: gaznilmuzammil12-prog
-repository-code: "https://github.com/gaznilmuzammil12-prog/seo-skills-by-gaznil"
+    alias: gaznil
+repository-code: "https://github.com/gaznil/seo-skills-by-gaznil"
 abstract: >-
   A curated library of 81 SEO and content Agent Skills for Claude and
   compatible agents, assembled from five MIT-licensed sources and filtered

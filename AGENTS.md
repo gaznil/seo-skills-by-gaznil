@@ -11,13 +11,13 @@ An installable library of 81 Agent Skills covering search engine optimization an
 Install the whole library:
 
 ```
-npx skills add gaznilmuzammil12-prog/seo-skills-by-gaznil
+npx skills add gaznil/seo-skills-by-gaznil
 ```
 
 Install one skill:
 
 ```
-npx skills add gaznilmuzammil12-prog/seo-skills-by-gaznil@ai-seo
+npx skills add gaznil/seo-skills-by-gaznil@ai-seo
 ```
 
 Or copy `skills/*` into `~/.claude/skills/`.
