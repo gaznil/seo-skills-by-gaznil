@@ -52,7 +52,7 @@ for repo, spec in CFG["sources"].items():
         if dst.startswith("skills/"):
             origin.setdefault(dst.split("/")[1], repo)
 
-for f in list(skills.rglob("*.md")) + list((ROOT / "agents").glob("*.md")):
+for f in list(skills.rglob("*.md")) + list((ROOT / "agents").glob("*.md")) + [skills / "seo/scripts/runtime.py"]:
     t = old = f.read_text(encoding="utf-8")
     name = f.relative_to(skills).parts[0] if skills in f.parents else ""
     repo = origin.get(name, "")

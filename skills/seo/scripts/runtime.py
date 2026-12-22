@@ -5,7 +5,7 @@ This module deliberately uses only the Python standard library. It is launched
 by the sibling ``scripts/claude-seo`` launcher under a base Python, then
 dispatches work through the managed virtual environment created by ``setup``.
 Skills, agents, and hooks invoke that launcher as
-``"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo"``; the repository keeps no
+``"${CLAUDE_SKILL_DIR}/../seo/scripts/claude-seo"``; the repository keeps no
 top-level ``bin/`` directory because hosted marketplaces reject one.
 """
 
@@ -126,10 +126,8 @@ def _data_dir(root: Path) -> tuple[Path, str]:
     override = os.environ.get("CLAUDE_SEO_DATA_DIR")
     if override:
         return _configured_data_dir(override), "override"
-    plugin_data = os.environ.get("CLAUDE_PLUGIN_DATA")
-    if plugin_data:
-        return _configured_data_dir(plugin_data), "plugin"
-    if _is_plugin(root):
+    # Library copy: always use our own per-user folder. CLAUDE_PLUGIN_DATA can belong to another plugin.
+    if True:
         if sys.platform == "win32":
             base = Path(os.environ.get("LOCALAPPDATA", Path.home() / "AppData" / "Local"))
         elif sys.platform == "darwin":

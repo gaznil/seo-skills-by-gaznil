@@ -158,6 +158,10 @@
   "*": [],
   "agricidaniel/claude-seo": [
    [
+    "    plugin_data = os.environ.get(\"CLAUDE_PLUGIN_DATA\")\n    if plugin_data:\n        return _configured_data_dir(plugin_data), \"plugin\"\n    if _is_plugin(root):\n",
+    "    # Library copy: always use our own per-user folder. CLAUDE_PLUGIN_DATA can belong to another plugin.\n    if True:\n"
+   ],
+   [
     "${CLAUDE_PLUGIN_ROOT}/skills/seo-dataforseo/references/cost-tiers.md",
     "${CLAUDE_SKILL_DIR}/../seo/references/cost-tiers.md"
    ],
