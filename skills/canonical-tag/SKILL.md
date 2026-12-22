@@ -1,124 +1,77 @@
 ---
 name: canonical-tag
-description: When the user wants to configure canonical URLs, fix duplicate content, or consolidate URL signals. Also use when the user mentions "canonical," "canonical URL," "duplicate content," "duplicate content fix," "preferred URL," or "URL consolidation." For GSC duplicates, use google-search-console.
+description: Audits and fixes duplicate-page canonicalization across HTTP/HTTPS, www/apex host, slash, extension, case, and tracking-parameter variants. For URL hierarchy use url-structure; for indexing errors use indexing; for redirects use site-crawlability.
 metadata:
-  version: 1.0.1
+  version: 2.0.0
 ---
 
-# SEO Technical: Canonical
+# Canonicalization
 
-Guides canonical tag configuration to consolidate duplicate content and declare preferred URLs.
+> Read root `{project}.md` first if present to align with preferred scheme/host, path conventions, CDN/proxy layer, and locale structure.
 
-**When invoking**: On **first use**, if helpful, open with 1–2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
+## Scope and boundaries
 
-## Scope (Technical SEO)
+| Concern | Owner |
+| --- | --- |
+| Preferred URL selection, duplicate clusters, `www`/apex & `HTTP`/`HTTPS` consolidation, canonical signals | **canonical-tag** |
+| Human-readable folder taxonomy and per-page slug wording | **url-structure**, **url-structure** |
+| Multilingual URL relationships and reciprocal `hreflang` alignment | **blog-localize** |
+| Multi-hop redirect cleanup, pagination links, faceted crawl budget | **site-crawlability** |
+| Page-level `noindex`, `X-Robots-Tag`, and soft-404 triage | **indexing** |
+| Publishing only canonical indexable URLs in XML sitemaps | **xml-sitemap** |
+| Inspecting User-declared vs. Google-selected canonicals in GSC | [Open Analytics](https://github.com/kostja94/open-analytics) (`google-search-console`) |
 
-- **Duplicate site versions**: HTTPS vs HTTP; www vs non-www; trailing slash (/page vs /page/) — choose one, 301 redirect others
-- **Duplicate content**: Canonical tags; consolidate and 301 to preferred URL
-- **HTTPS**: SSL/TLS; secure connection; ranking signal since 2014
+Do not assume similar-looking URLs are duplicates without comparing HTTP responses and primary content, do not use `robots.txt`, `noindex`, or GSC Removals as substitutes for canonicalization, and do not deploy production redirects or DNS changes without explicit authorization.
 
-## Initial Assessment
+## Inputs and canonical decision hierarchy
 
-**Check for project context first:** If `.claude/project-context.md` or `.cursor/project-context.md` exists, read it for site URL and language structure.
+Establish preferred **HTTPS** scheme, preferred host (**`www`** vs. **apex/bare domain**), trailing-slash and casing conventions, and which query parameters alter primary content versus attribution only.
 
-Identify:
-1. **Site URL**: Base domain
-2. **Duplicate scenarios**: Multi-language, query params, pagination, alternate URLs
-3. **Framework**: Next.js, React, static, etc.
+Google weighs canonical signals from strongest to weakest: **3xx permanent redirects (`301`/`308`)** > **HTML `<link rel="canonical">` / HTTP `Link` header** > **XML sitemap inclusion**.
 
-## Canonicalization Methods (Choose by Scenario)
+| Situation | Primary action |
+| --- | --- |
+| Retired duplicate (`http`, non-preferred `www`/apex, `.html`, `/index.html`) | Single-hop `301`/`308` at CDN/edge or server to the preferred URL |
+| Accessible duplicate or attribution variant (`utm_*`, `gclid`, print view) | Preserve access; emit absolute `rel="canonical"` to the clean URL |
+| Canonical HTML page or paginated series (`/page/2/`) | Self-referencing canonical on each distinct page (never point page 2+ to page 1) |
+| Non-HTML duplicate (PDF, asset) | HTTP header `Link: <https://example.com/preferred>; rel="canonical"` |
+| Localized/regional variant | Self-referencing canonical per language/region aligned with mutual `hreflang` |
 
-| Method | When | Strength |
-|--------|------|----------|
-| **301 redirect** | Preferred; server can redirect | Strongest — permanent redirect |
-| **Canonical tag** | Cannot redirect (e.g. params, pagination) | Strong — HTML signal |
-| **robots.txt** | Block non-canonical paths | Weak — advisory only |
+## Variant audit matrix and common pitfalls
 
-Use 301 for HTTP→HTTPS, www variants, trailing slash. Use canonical for params, pagination, UTM.
+| Dimension | Variants to test | Expected invariant |
+| --- | --- | --- |
+| **Scheme & Host** | `http://`, `https://`, `www`, apex/bare domain, aliases | All 4 scheme × host variants reach the one preferred `https://` host in `<=1` hop |
+| **Trailing / Repeated slash** | `/page`, `/page/`, `/a//b` | Consistent convention; double slashes collapse without breaking `://` |
+| **Default doc & Extension** | `/index.html`, `/guide.html` | Maps 1:1 to preferred `/guide` (never mass-redirected to homepage) |
+| **Case & Tracking params** | `/Guide` vs `/guide`, `?utm_*`, `?gclid` | Equivalent routes normalize cleanly; attribution intact, clean canonical |
 
-## HTTPS & Security
+Common failure modes: placing `<link rel="canonical">` inside `<body>` instead of `<head>` (ignored by Google), using relative URLs instead of absolute `https://` URLs, combining `noindex` with a `rel="canonical"` pointing to a different target URL (conflicting directives cause Google to ignore canonical consolidation), emitting multiple conflicting canonical tags from CMS + framework overlap, creating canonical chains/loops, and allowing preview domains (e.g., `*.vercel.app`) to index without redirect or `noindex`.
 
-HTTPS is a ranking signal ([Google, 2014](https://developers.google.com/search/blog/2014/08/https-as-ranking-signal)). Users and crawlers should access only the HTTPS version.
+## Signal consistency, verification commands, and deliverable
 
-| Requirement | Action |
-|-------------|--------|
-| **SSL/TLS certificate** | Install valid certificate; use Let's Encrypt for free |
-| **301 redirect** | HTTP → HTTPS; all HTTP requests redirect to HTTPS |
-| **Mixed content** | No HTTP resources on HTTPS pages; fix mixed content warnings |
-| **HSTS** | Optional; `Strict-Transport-Security` header for repeat visitors |
+Verify in **initial server HTML** (not only client-hydrated DOM) that redirects, `<link rel="canonical">` / HTTP `Link` header, internal links, XML sitemaps, `hreflang`, and JSON-LD URLs all name the identical canonical URL:
 
-**WWW vs non-WWW**: Choose one preferred version; 301 redirect the other. See canonical rules above.
-
-## When to Use Canonical
-
-- **Multi-language**: Each language version has its own canonical; use **hreflang** with canonical
-- **Same content, multiple URLs**: Params, pagination, tracking params, www vs non-www, trailing slash (/page vs /page/)
-- **Self-referencing**: Canonical should point to self or the preferred version
-- **Avoid chain canonical**: A→B→C is invalid
-
-## Rules
-
-| Rule | Note |
-|------|------|
-| **Absolute URL** | Include `https://` |
-| **Consistency** | Must match current page URL or the chosen preferred version |
-| **No chains** | A→B→C is invalid |
-
-## Implementation Patterns
-
-### Next.js (metadata)
-
-```tsx
-export const metadata = {
-  alternates: {
-    canonical: "https://example.com/page-slug",
-    languages: {
-      zh: "https://example.com/zh/page-slug",
-      en: "https://example.com/page-slug",
-      "x-default": "https://example.com/page-slug",
-    },
-  },
-};
+```bash
+curl -sIL https://example.com/target-path | grep -iE "^HTTP/|^location:|^link:"
+curl -sS https://example.com/target-path | grep -iE "rel=[\"']canonical[\"']"
 ```
+*(Inspect redirects hop-by-hop with `-sIL`; fetch the exact URL with `curl -sS` without `-L` when checking its own raw `<head>` so redirects do not mask missing self-canonicals.)*
 
-### HTML (generic)
+Cross-check User-declared vs. Google-selected canonical in GSC URL Inspection. Deliver findings separated into **observed** matrix tests, **inferred** signal conflicts, **proposed** layer-owned fixes (CDN/proxy for scheme+host, router for paths, metadata for tags), and **unverified** production/GSC items.
 
-```html
-<link rel="canonical" href="https://example.com/page-slug" />
-```
+## Primary references
 
-### Server Redirects (301)
-
-**Apache (.htaccess)**:
-```apache
-RewriteEngine On
-RewriteCond %{HTTPS} off
-RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
-```
-
-**Nginx**:
-```nginx
-return 301 https://$host$request_uri;
-```
-
-## Relationship to Other Technical SEO
-
-- **Sitemap**: URLs in sitemap should match canonical
-- **IndexNow**: Submit canonical URLs
-
-## Output Format
-
-- **Canonical URL** for each page type
-- **Implementation** (metadata or HTML)
-- **Multi-language** setup if applicable
-- **References**: [Alignify URL optimization](https://alignify.co/zh/seo/url-optimization); [Google Canonical](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)
+- [Google Search Central — Canonicalization overview](https://developers.google.com/search/docs/crawling-indexing/canonicalization)
+- [Google Search Central — Consolidate duplicate URLs](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)
+- [Google Search Central — Redirects and Google Search](https://developers.google.com/search/docs/crawling-indexing/301-redirects)
+- [Google Search Central — URL structure best practices](https://developers.google.com/search/docs/crawling-indexing/url-structure)
 
 ## Related Skills
 
-- **url-structure**: URL hierarchy and format; canonical handles duplicate variants (HTTPS, www, trailing slash)
-- **localization-strategy**: hreflang + canonical for multi-language
-- **xml-sitemap**: Sitemap URLs should match canonical
-- **indexnow**: Submit canonical URLs
-- **google-search-console**: Find duplicate content in Coverage report
-- **indexing**: Resolve indexing issues
-- **site-crawlability**: Crawl budget; redirect chains; canonical reduces duplicate crawl waste
+- **url-structure**, **url-structure** — human-readable hierarchy, path taxonomy, and clean slug naming
+- **blog-localize** — canonical and `hreflang` alignment across locales
+- **xml-sitemap** — canonical indexable URL inclusion
+- **indexing** — indexability, `noindex`, and soft-404 triage
+- **site-crawlability** — multi-hop redirect chains, pagination links, crawl budget
+- [Open Analytics](https://github.com/kostja94/open-analytics) (`google-search-console`) — inspecting Google-selected canonicals

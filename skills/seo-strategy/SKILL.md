@@ -20,9 +20,9 @@ Guides SEO strategy: workflow order, prioritization, Product-Led SEO, and when t
 | **Cost efficiency** | SEO user LTV 3–5× paid ads; rank #1 CTR ~27.6% vs #10 ~2.4% |
 | **Long-term asset** | Quality SEO assets yield 3–5 years of traffic; Core Web Vitals correlate with conversion (e.g., +8% per 0.1s faster) |
 
-**SEO = Google optimization**: Google holds ~91% global search share; B2B buyers use search as research starting point. Optimize for Google first; see **localization-strategy** for non-Google markets.
+**SEO = Google optimization**: Google holds ~91% global search share; B2B buyers use search as research starting point. Optimize for Google first; see **blog-localize** for non-Google markets.
 
-**Reference**: [Alignify – SEO Core Value and Challenges in AI Search Era](https://alignify.co/zh/insights/reasons-you-need-seo)
+**Reference**: [Google Search Essentials](https://developers.google.com/search/docs/essentials)
 
 ## When to Invest in SEO
 
@@ -40,7 +40,7 @@ Guides SEO strategy: workflow order, prioritization, Product-Led SEO, and when t
 |-----------|----------|
 | **Zero-click, AI Overviews** | ~30% clicks go to Google-owned properties; AI Overviews ~12–15% SERP share; TOFU (what/why/how) CTR declining |
 | **Algorithm volatility** | 5000+ updates/year; traffic swings common; focus on helpful content, E-E-A-T |
-| **Response** | Elevate SEO to **search experience optimization**—user-centric, not rank-centric; see **generative-engine-optimization** for AI visibility |
+| **Response** | Elevate SEO to **search experience optimization**—user-centric, not rank-centric; see **ai-seo** for AI visibility |
 
 **Channel integration**: SEO + ads (validate keywords, retarget); SEO + influencers (backlinks, mentions); SEO + social (UGC, embeddable content). Plugins/apps: functional links back to site.
 
@@ -51,7 +51,7 @@ Guides SEO strategy: workflow order, prioritization, Product-Led SEO, and when t
 | Phase | Focus | Skills |
 |-------|-------|--------|
 | **1. Technical** | Crawlability, indexing, sitemap | robots-txt, xml-sitemap, canonical-tag, indexing, indexnow, site-crawlability |
-| **2. On-Page** | Metadata, structure, schema | title-tag, meta-description, page-metadata, schema-markup, internal-links, url-structure, heading-structure |
+| **2. On-Page** | Metadata, structure, schema | title-tag, meta-description, page-metadata, schema-markup, internal-links, outbound-links, url-structure, heading-structure |
 | **3. Content** | Keywords, clusters, optimization | keyword-research, content-strategy, content-optimization |
 | **4. Off-Page** | Backlinks, authority | link-building, backlink-analysis |
 
@@ -120,15 +120,15 @@ SEO and PPC share the same SERP—ads, AI overviews, videos, organic links. With
 ## Related Skills
 
 - **domain-selection**: Initial domain choice (Brand/PMD/EMD, TLD); do before website-structure for new sites
-- **website-structure**: Plan which pages to build; do before or alongside Technical phase
+- **site-architecture**: Plan which pages to build; do before or alongside Technical phase
 - **keyword-research**: Discovery; informs content-strategy, content-optimization, and google-ads
 - **google-ads, paid-ads-strategy**: Paid–organic synergy; cold start; PPC data for SEO priority
 - **pmf-strategy**: Validate PMF before scaling SEO; cold start uses other channels
 - **content-strategy**: Topic clusters, pillar pages; content planning
 - **programmatic-seo**: Template-based scale; alternative to manual content
 - **parasite-seo**: High-authority platforms; alternative to owned-site SEO
-- **generative-engine-optimization**: AI search visibility; complements traditional SEO
-- **localization-strategy**: Multi-language SEO
+- **ai-seo**: AI search visibility; complements traditional SEO
+- **blog-localize**: Multi-language SEO
 - **domain-architecture**: Domain structure (subfolder/subdomain/independent); do before or with website-structure when multiple products
 - **rebranding-strategy**: Domain change, 301 redirects; use when rebranding
 - **multi-domain-brand-seo**: Brand search control when Hub and Spoke domains coexist

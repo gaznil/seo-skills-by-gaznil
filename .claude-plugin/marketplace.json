@@ -1,18 +1,38 @@
 {
   "name": "seo-skills-by-gaznil",
-  "owner": { "name": "Gaznil", "url": "https://github.com/gaznil" },
+  "owner": {
+    "name": "Gaznil",
+    "url": "https://github.com/gaznil"
+  },
   "metadata": {
-    "description": "Curated SEO skills for Claude — AI search, ecommerce, technical, international, local and measurement. One skill per purpose.",
-    "version": "2.0.0"
+    "description": "95 SEO and content skills for Claude: Google rankings, AI answers (GEO and AEO), technical SEO, ecommerce, local, links, Search Console and a full blog pipeline.",
+    "version": "3.0.0"
   },
   "plugins": [
     {
       "name": "seo-skills-by-gaznil",
       "source": "./",
-      "description": "81 SEO and content skills: AI search (GEO/AEO/LLMO), technical, ecommerce, international, images, video, backlinks, local, Search Console, CRO and a full blog pipeline. One skill per purpose.",
-      "version": "2.0.0",
-      "author": { "name": "Gaznil" },
-      "keywords": ["seo","ai-seo","geo","aeo","llmo","technical-seo","ecommerce-seo","schema","backlinks","local-seo","hreflang","search-console","cro","marketing"]
+      "description": "95 SEO and content skills for Claude: Google rankings, AI answers (GEO and AEO), technical SEO, ecommerce, local, links, Search Console and a full blog pipeline.",
+      "version": "3.0.0",
+      "author": {
+        "name": "Gaznil"
+      },
+      "keywords": [
+        "seo",
+        "ai-seo",
+        "geo",
+        "aeo",
+        "llmo",
+        "technical-seo",
+        "ecommerce-seo",
+        "schema",
+        "backlinks",
+        "local-seo",
+        "hreflang",
+        "search-console",
+        "cro",
+        "marketing"
+      ]
     }
   ]
 }

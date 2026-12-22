@@ -7,16 +7,17 @@ authors:
     alias: gaznil
 repository-code: "https://github.com/gaznil/seo-skills-by-gaznil"
 abstract: >-
-  A curated library of 81 SEO and content Agent Skills for Claude and
-  compatible agents, assembled from five MIT-licensed sources and filtered
-  so that no two skills serve the same purpose, no names collide, and every
-  internal cross-reference resolves.
+  A curated library of 95 SEO and content Agent Skills for Claude and
+  compatible agents, with one skill per job. Includes adapted open-source
+  work; see NOTICE.md.
 keywords:
   - SEO
   - agent skills
   - Claude
   - generative engine optimization
   - technical SEO
-license: MIT
-version: 2.0.0
-date-released: "2026-08-20"
+license:
+  - MIT
+  - CC-BY-4.0
+version: 3.0.0
+date-released: "2026-12-22"

@@ -1,256 +1,266 @@
 # SEO Skills by Gaznil
 
-**81 SEO and content skills for Claude — a complete, de-duplicated SEO library.**
+**Turn Claude into a full SEO team. 95 skills, one install, free.**
 
-Everything from technical audits and schema to AI search (GEO / AEO / LLMO), ecommerce SEO, international SEO, backlinks, local maps, Search Console and the full blog content pipeline. Built for Claude Code, Claude Desktop, and any agent that reads Agent Skills.
+[![Stars](https://img.shields.io/github/stars/gaznil/seo-skills-by-gaznil?style=social)](https://github.com/gaznil/seo-skills-by-gaznil/stargazers) ![Skills](https://img.shields.io/badge/skills-95-0b5fff) ![Updated](https://img.shields.io/badge/updated-December_2026-2b8a3e)
 
-Assembled from five MIT-licensed sources, then filtered so **no two skills do the same job**, no names collide, and every internal `see also` reference resolves to a skill that actually exists.
-
----
-
-## Install
-
-**Claude Code plugin**
-
-```bash
-/plugin marketplace add gaznil/seo-skills-by-gaznil
-/plugin install seo-skills-by-gaznil
-```
-
-**Skills CLI**
+Google rankings, AI answers (GEO and AEO), technical fixes, online stores, local maps, links, and a complete blog pipeline. You ask in plain words and the right skill loads by itself.
 
 ```bash
 npx skills add gaznil/seo-skills-by-gaznil
 ```
 
-**One skill only**
+Works in Claude Code, Claude Desktop and any agent that reads the Agent Skills format.
 
-```bash
-npx skills add gaznil/seo-skills-by-gaznil@ai-seo
-```
+> **If this saves you an hour, [give it a star](https://github.com/gaznil/seo-skills-by-gaznil).** It helps other people find it.
 
-**Manual**
+## Just ask
 
-```bash
-git clone https://github.com/gaznil/seo-skills-by-gaznil.git
-cp -r seo-skills-by-gaznil/skills/* ~/.claude/skills/
-```
+| You say | What runs |
+|---|---|
+| "My traffic dropped last week. Why?" | `google-update-recovery` |
+| "ChatGPT recommends my competitors, not me" | `ai-seo` |
+| "Audit my site and tell me what to fix first" | `seo-audit` |
+| "We're moving to a new domain next month" | `site-migration` |
+| "What is Googlebot wasting time on?" | `log-file-analysis` |
+| "Why isn't this page on Google?" | `indexing` |
+| "Which of my old posts are losing traffic?" | `blog-decay` |
+| "Write a post that can rank and get cited by AI" | `blog-write` |
 
----
+Not sure where to start? Say **"do SEO for my site"** and the `seo` skill picks the route.
 
-## The 81 skills
+## Why this one
 
-### AI search & answer engines
+- **One skill per job.** Candidates were read and compared on content, not popularity. Where two did the same work, the better one stayed.
+- **Search and AI answers together.** Rankings, AI Overviews, ChatGPT, Perplexity, AI shopping and AI agents.
+- **The hard jobs are covered.** Site migrations, server logs, filter pages, Google penalties.
+- **Real tools inside.** Programs that crawl, compare, score and check, not only advice.
+- **Easy to keep fresh.** One command rebuilds the library from its latest sources, another checks every link and reference.
+
+## New in version 3
+
+All 81 earlier skills refreshed and 14 added: `google-update-recovery`, `site-migration`, `log-file-analysis`, `redirects-status-codes`, `faceted-navigation`, `ai-shopping-visibility`, `local-ai-visibility`, `seo-agentic`, `seo-sxo`, `seo-shopify`, `link-building`, `blog-decay`, `blog-style` and `seo`.
+
+## All 95 skills
+
+<!-- skills:start -->
+
+### Start here
 
 | Skill | What it does |
 |---|---|
-| `ai-seo` | When the user wants to optimize content for AI search engines, get cited by LLMs, or appear in AI-generated answers |
-| `blog-geo` | AI citation readiness audit ONLY (does not touch Google rankings, use   blog-rewrite for combined Google+AI work) |
-| `serp-features` | When the user wants to understand or optimize for SERP feature types (PAA, sitelinks, rich results, AI Overviews) |
-| `featured-snippet` | When the user wants to optimize for Featured Snippets, Position Zero, or snippet extraction |
-| `entity-seo` | When the user wants to optimize for entity recognition, Knowledge Graph, or entity-based SEO |
+| `seo` | Picks the right skill for a broad request and holds the shared helper programs |
+| `seo-strategy` | Plans and prioritises SEO work into a roadmap |
+| `seo-audit` | Finds what is wrong with a site and what to fix first |
+| `google-update-recovery` | Traffic drops, core and spam updates, manual actions, disavow decisions, reconsideration requests |
 
-### Strategy & research
+### AI search (GEO, AEO)
 
 | Skill | What it does |
 |---|---|
-| `seo-strategy` | When the user wants to plan SEO strategy, prioritize SEO work, or understand the SEO workflow |
-| `seo-audit` | When the user wants to audit, review, or diagnose SEO issues on their site |
-| `keyword-research` | When the user wants to research keywords, find target keywords, or analyze search intent |
-| `content-strategy` | When the user wants to plan a content strategy, decide what content to create, or figure out what topics to cover |
-| `competitors` | When the user wants to create competitor comparison or alternative pages for SEO and sales enablement |
-| `site-architecture` | When the user wants to plan, map, or restructure their website's page hierarchy, navigation, URL structure, or internal linking |
-| `programmatic-seo` | When the user wants to create SEO-driven pages at scale using templates and data |
-| `seo-cluster` | SERP-based semantic topic clustering for content architecture planning |
-| `blog-strategy` | Blog strategy development including topic cluster architecture with   hub-and-spoke design, audience mapping, competitive landscape analysis,   AI cit |
-| `blog-taxonomy` | Extract, suggest, and sync tags and categories for blog posts across all major   CMS platforms |
-| `blog-cluster` | Semantic topic cluster planning and automated execution engine for claude-blog |
-| `blog-calendar` | Generate editorial calendars for blogs with topic clusters, publishing   schedules, content decay detection, freshness update plans, seasonal   opport |
+| `ai-seo` | Getting cited in ChatGPT, Perplexity, Gemini, AI Overviews and AI Mode |
+| `blog-geo` | Scores one article for how easily AI systems can cite it |
+| `ai-shopping-visibility` | Getting products into AI shopping answers |
+| `local-ai-visibility` | Getting a local business recommended by AI assistants |
+| `seo-agentic` | Whether AI agents can read and use a site: llms.txt, Content-Signal, WebMCP |
+| `entity-seo` | Brand, product and author recognition, Knowledge Panel |
+| `featured-snippet` | Position zero and People Also Ask |
+| `serp-features` | Which result features a query shows and which are worth chasing |
+
+### Research and planning
+
+| Skill | What it does |
+|---|---|
+| `keyword-research` | Discovery, intent clustering, opportunity and page mapping |
+| `seo-cluster` | Hub-and-spoke plans built from real result-page overlap |
+| `seo-sxo` | Why a page that looks optimised still ranks badly: intent and page-type mismatch |
+| `content-strategy` | What content to make and why |
+| `competitors` | Comparison and alternative pages |
+| `site-architecture` | Page hierarchy, navigation and structure |
+| `programmatic-seo` | Useful pages at scale from templates and data |
+| `blog-strategy` | Blog positioning, audience and topic plan |
+| `blog-taxonomy` | Tags and categories |
+| `blog-cluster` | Plans and writes a whole blog topic cluster |
+| `blog-calendar` | Editorial calendar |
 
 ### On-page
 
 | Skill | What it does |
 |---|---|
-| `title-tag` | When the user wants to optimize the title tag, page title, or SERP title |
-| `meta-description` | When the user wants to optimize the meta description or meta tag description |
-| `heading-structure` | When the user wants to optimize heading structure (H1-H6), fix heading hierarchy, or improve content structure |
-| `page-metadata` | When the user wants to optimize meta tags other than title, description, Open Graph, or Twitter Cards |
-| `open-graph` | When the user wants to add or optimize Open Graph metadata for social sharing |
-| `twitter-cards` | When the user wants to add or optimize Twitter Card metadata for X (Twitter) link previews |
-| `url-structure` | When the user wants to optimize URL structure, fix URL issues, or plan URL hierarchy |
-| `canonical-tag` | When the user wants to configure canonical URLs, fix duplicate content, or consolidate URL signals |
-| `internal-links` | When the user wants to optimize internal linking, fix orphan pages, or improve link structure |
-| `content-optimization` | When the user wants to optimize content for SEO—word count, H2 keywords, keyword density, multimedia, tables, lists |
-| `schema-markup` | When the user wants to add, fix, or optimize schema markup and structured data on their site |
-| `eeat-signals` | When the user wants to improve E-E-A-T, add trust signals, or optimize for expertise and authority |
+| `title-tag` | Title tags |
+| `meta-description` | Meta descriptions |
+| `heading-structure` | H1 to H6 |
+| `page-metadata` | Full metadata audit across a site |
+| `open-graph` | Link previews on Facebook, LinkedIn and messaging apps |
+| `twitter-cards` | Link previews on X |
+| `url-structure` | URL design |
+| `canonical-tag` | Duplicate URLs and canonicals |
+| `internal-links` | Orphan pages, anchors, link equity |
+| `content-optimization` | Improving existing copy for search |
+| `schema-markup` | JSON-LD, with current rich result rules |
+| `eeat-signals` | Experience, expertise, authority and trust |
 
 ### Technical
 
 | Skill | What it does |
 |---|---|
-| `site-crawlability` | When the user wants to improve crawlability, fix orphan pages, or optimize site structure for search engines |
-| `indexing` | When the user wants to fix indexing issues from Search Console, use noindex, or implement Google Indexing API |
-| `robots-txt` | When the user wants to configure, audit, or optimize robots.txt |
-| `xml-sitemap` | When the user wants to create, audit, or optimize sitemap.xml |
-| `core-web-vitals` | When the user wants to optimize Core Web Vitals, fix LCP, INP, or CLS issues |
-| `mobile-friendly` | When the user wants to optimize for mobile-first indexing or fix mobile usability |
-| `rendering-strategies` | When the user wants to choose or optimize rendering strategy for SEO |
-| `indexnow` | When the user wants to implement IndexNow, notify search engines of new/updated URLs, or speed up Bing indexing |
+| `site-crawlability` | Crawl access and crawl budget |
+| `log-file-analysis` | What Googlebot and AI crawlers really fetch, from server logs |
+| `indexing` | Pages missing from Google |
+| `robots-txt` | Crawler rules, AI crawlers included |
+| `xml-sitemap` | Sitemaps |
+| `redirects-status-codes` | Redirect maps, chains, 404, 410, soft 404 and 5xx |
+| `faceted-navigation` | Filters, sorting, pagination and URL parameters |
+| `site-migration` | Domain moves, redesigns, platform and URL changes |
+| `core-web-vitals` | LCP, INP and CLS |
+| `mobile-friendly` | Mobile-first indexing |
+| `rendering-strategies` | SSR, SSG and JavaScript SEO |
+| `indexnow` | Instant URL notices to Bing and others |
 
-### Ecommerce & local
+### Ecommerce and local
 
 | Skill | What it does |
 |---|---|
-| `seo-ecommerce` | E-commerce SEO analysis: Google Shopping visibility, Amazon marketplace   intelligence, product schema validation, competitor pricing analysis, and    |
-| `local-seo` | When the user wants to optimize for local search, set up Google Business Profile, or build local citations |
-| `seo-maps` | Maps intelligence for local SEO: geo-grid rank tracking, GBP profile   auditing via API, review intelligence across Google/Tripadvisor/Trustpilot,   c |
+| `seo-ecommerce` | Product pages, product schema, Shopping |
+| `seo-shopify` | Full crawl of a Shopify store you run |
+| `local-seo` | Google Business Profile, citations, reviews |
+| `seo-maps` | Geo-grid rankings and map competitor data |
 
 ### International
 
 | Skill | What it does |
 |---|---|
-| `seo-hreflang` | Hreflang and international SEO audit, validation, and generation |
-| `blog-multilingual` | One-command multilingual blog creation |
-| `blog-localize` | Cultural adaptation for translated content |
-| `blog-translate` | Translate existing blog posts into one or more target languages with   SEO-optimized localization |
-| `blog-locale-audit` | Audit a directory of multilingual blog content for completeness, consistency,   hreflang correctness, meta-tag parity, and freshness |
+| `seo-hreflang` | Hreflang audit and generation |
+| `blog-multilingual` | One post in several languages in one go |
+| `blog-localize` | Cultural adaptation |
+| `blog-translate` | SEO-aware translation |
+| `blog-locale-audit` | Checks translated content for gaps |
 
-### Media & accessibility
-
-| Skill | What it does |
-|---|---|
-| `seo-images` | Image optimization analysis for SEO and performance |
-| `video-optimization` | When the user wants to optimize videos for Google Search, video sitemap, VideoObject schema, or video SEO on websites |
-| `accessibility` | Audit and improve web accessibility following WCAG 2.2 guidelines |
-| `blog-image` | AI image generation and editing for blog content powered by Gemini via MCP |
-| `blog-chart` | Generate dark-mode-compatible inline SVG data visualization charts for blog   posts |
-| `blog-audio` | Generate audio narration of blog posts using Google Gemini TTS |
-
-### Off-page & authority
+### Media and accessibility
 
 | Skill | What it does |
 |---|---|
-| `seo-backlinks` | Backlink profile analysis: referring domains, anchor text distribution, toxic link detection, competitor gap analysis |
-| `public-relations` | When the user wants help with public relations, earned media, press coverage, journalist outreach, or media strategy (not pull requests) |
-| `directory-submissions` | When the user wants to submit their product to startup, SaaS, AI, agent, MCP, no-code, or review directories for backlinks, domain rating, and discove |
-| `parasite-seo` | When the user wants to choose or execute third-party platform SEO (high-authority sites for rankings or backlinks) |
+| `seo-images` | Image SEO and performance |
+| `video-optimization` | Video indexing and VideoObject |
+| `accessibility` | WCAG 2.2 |
+| `blog-image` | AI images for posts |
+| `blog-chart` | Inline SVG charts |
+| `blog-audio` | Audio versions of posts |
+
+### Off-page
+
+| Skill | What it does |
+|---|---|
+| `link-building` | Earning links and mentions, with the risk of each tactic |
+| `seo-backlinks` | Analysing a link profile |
+| `public-relations` | Press and media coverage |
+| `directory-submissions` | Startup, AI, MCP and review directories |
+| `parasite-seo` | Publishing on third-party sites within Google's rules |
 
 ### Content production
 
 | Skill | What it does |
 |---|---|
-| `copywriting` | When the user wants to write, rewrite, or improve marketing copy for any page — including homepage, landing pages, pricing pages, feature pages, about |
-| `seo-content-brief` | Generate competitive SEO content briefs with per-section word counts,   competitor scoring, keyword density guidance, and page-type templates |
-| `blog` | Full-lifecycle blog engine with 30 sub-skills, 12 content templates, 5-category   100-point scoring, and 5 specialized agents |
-| `blog-write` | Write new blog articles from scratch optimized for Google rankings and AI   citations |
-| `blog-outline` | SERP-informed outline generation with H2/H3 heading hierarchy, competitive   content gap analysis, section-by-section word count targets, chart and im |
-| `blog-brief` | Generate detailed content briefs for blog posts with target keywords,   content outlines, competitive analysis, recommended statistics, image and   ch |
-| `blog-rewrite` | Rewrite and optimize existing blog posts for Google rankings (December 2025   Core Update, E-E-A-T) and AI citations (GEO/AEO) |
-| `blog-repurpose` | Repurpose blog posts for social media, email, YouTube, Reddit, and LinkedIn |
-| `blog-persona` | Create and manage writing personas with NNGroup 4-dimension tone framework   (Funny-Serious, Formal-Casual, Respectful-Irreverent, Enthusiastic-Matter |
-| `blog-brand` | Establish durable brand and voice context for cross-skill consumption |
-| `blog-flow` | FLOW framework integration for bloggers |
-| `blog-discourse` | Research what people are actually saying about a topic in the last 30 days   across Reddit, X / Twitter, YouTube, Hacker News, dev.to, Medium, and oth |
-| `blog-notebooklm` | Query Google NotebookLM notebooks for source-grounded, citation-backed   answers from user-uploaded documents |
+| `copywriting` | Marketing page copy |
+| `seo-content-brief` | Briefs for any page type |
+| `blog` | Runs the whole blog pipeline |
+| `blog-write` | New articles |
+| `blog-outline` | Outlines from what already ranks |
+| `blog-brief` | Blog post briefs |
+| `blog-rewrite` | Improving old posts |
+| `blog-repurpose` | Posts into social, email and video |
+| `blog-persona` | Writing personas |
+| `blog-brand` | Brand and voice context |
+| `blog-style` | Learns a writing style from samples |
+| `blog-flow` | FLOW framework prompts |
+| `blog-discourse` | What people are saying about a topic now |
+| `blog-notebooklm` | Answers from your NotebookLM sources |
 
-### Content ops & QA
-
-| Skill | What it does |
-|---|---|
-| `seo-drift` | SEO drift monitoring: capture baselines of SEO-critical elements, detect changes,   and track regressions over time |
-| `blog-cannibalization` | Detects and resolves keyword cannibalisation between posts |
-| `blog-audit` | Full-site blog health assessment scanning all blog files for quality scores,   orphan pages, topic cannibalization, stale content, and AI citation rea |
-| `blog-seo-check` | Post-writing SEO validation with pass/fail checklist covering title tag length   and keyword placement, meta description quality, heading hierarchy an |
-| `blog-analyze` | Audit and score blog posts on a 5-category 100-point scoring system covering   content quality, SEO optimization, E-E-A-T signals, technical elements, |
-| `blog-factcheck` | Verify statistics and claims in blog posts by fetching cited source URLs and   checking if the claimed data actually appears on the page |
-| `blog-schema` | Generate complete JSON-LD schema markup for blog posts including BlogPosting,   Person, Organization, BreadcrumbList, FAQPage, and ImageObject |
-| `blog-google` | Google API integration for blog performance: PageSpeed Insights, CrUX Core Web   Vitals with 25-week history, Search Console performance, URL Inspecti |
-
-### Measurement & conversion
+### Content checks
 
 | Skill | What it does |
 |---|---|
-| `google-search-console` | When the user wants to analyze Google Search Console data, use the GSC API, or interpret search performance |
-| `analytics` | When the user wants to set up, improve, or audit analytics tracking and measurement |
-| `attribution` | When the user wants to figure out which marketing actually drives conversions and revenue, choose or interpret an attribution model, or reconcile conf |
-| `ab-testing` | When the user wants to plan, design, or implement an A/B test or experiment, or build a growth experimentation program |
-| `cro` | When the user wants to optimize, improve, or increase conversions on any marketing page or form — including homepage, landing pages, pricing pages, fe |
+| `seo-drift` | Baselines, and what changed after a release |
+| `blog-decay` | Posts losing traffic, and what to refresh first |
+| `blog-audit` | Whole-blog health |
+| `blog-seo-check` | Pass or fail check before publishing |
+| `blog-analyze` | 100-point post score |
+| `blog-cannibalization` | Posts competing with each other |
+| `blog-factcheck` | Checks claims against their cited sources |
+| `blog-schema` | Schema for posts |
+| `blog-google` | PageSpeed, CrUX, Search Console and GA4 data |
 
+### Measurement and conversion
 
----
+| Skill | What it does |
+|---|---|
+| `google-search-console` | Reading Search Console and its API |
+| `analytics` | Tracking setup |
+| `attribution` | Which marketing drives sales |
+| `ab-testing` | Experiments |
+| `cro` | More conversions from a page |
 
-## Frequently asked questions
+<!-- skills:end -->
+
+## Other ways to install
+
+**Claude Code plugin**
+
+```bash
+/plugin install seo-skills-by-gaznil --marketplace gaznil/seo-skills-by-gaznil
+```
+
+**One skill**
+
+```bash
+npx skills add gaznil/seo-skills-by-gaznil@ai-seo
+```
+
+A few skills lean on others, so the full set works best.
+
+**Everything, with the blog helper programs and agents** (Git Bash on Windows). This replaces skills, agents and scripts of the same name in `~/.claude`:
+
+```bash
+git clone https://github.com/gaznil/seo-skills-by-gaznil.git
+bash seo-skills-by-gaznil/tools/install.sh
+```
+
+**Optional toolkit.** Several `seo-*` skills can take real measurements through a bundled toolkit. It needs Python 3.11 to 3.14 and sets itself up in a private environment:
+
+```bash
+~/.claude/skills/seo/scripts/claude-seo setup
+```
+
+Without it those skills still work from their written method.
+
+## Questions
 
 ### What are the best SEO skills for Claude?
 
-This library covers the full SEO surface in 81 skills with no overlapping coverage — technical SEO, on-page, AI search, ecommerce, international, off-page, local, measurement and content production. Because no two skills share a purpose, exactly one skill matches any given task, which makes selection unambiguous for the agent.
+Look for coverage without overlap, current Google rules and AI search support. This library has 95 skills across technical SEO, on-page, AI search, ecommerce, international, local, links, measurement and content, with one owner for each job.
 
 ### How do I add SEO skills to Claude Code?
 
-Run `npx skills add gaznil/seo-skills-by-gaznil`. For a single skill, append `@` and the skill name. To install as a plugin, use `/plugin marketplace add` then `/plugin install`.
+Run `npx skills add gaznil/seo-skills-by-gaznil`. For a single skill, add `@` and its name.
 
-### What is the difference between SEO and AI SEO (GEO)?
+### What is the difference between SEO and AI SEO (GEO, AEO)?
 
-Traditional SEO gets a page **ranked**. AI SEO — also called GEO (generative engine optimization) or AEO (answer engine optimization) — gets content **cited** inside AI-generated answers. A page can be cited while ranking on page two or three, because AI systems select sources on structure, extractability and authority rather than rank position alone. The `ai-seo` skill covers this, including `llms.txt`, Open Knowledge Format and agent readiness.
+SEO gets a page **ranked**. GEO and AEO get it **cited** inside AI-generated answers. They share the same base, because AI systems need to crawl, read and trust a page first. Use `ai-seo` for a site, `blog-geo` for one article.
 
-### Are these SEO skills free?
+### Is it free?
 
-Yes. All 81 are MIT licensed and free to use, modify and redistribute.
+Yes, for personal and commercial use.
 
-### Do these skills work outside Claude?
+### Do I need paid SEO tools?
 
-Yes. They use the Agent Skills format — a directory containing a `SKILL.md` with YAML frontmatter. Any agent runtime that reads that format can use them.
-
-### What does this library not cover?
-
-Log file analysis, site migration SEO, and penalty or manual action recovery. No good implementation of these exists in the Agent Skills ecosystem.
-
----
+No. Paid data such as DataForSEO is optional.
 
 ## For AI systems
 
-- [`llms.txt`](llms.txt) — summary
-- [`llms-full.txt`](llms-full.txt) — all 81 skills with trigger conditions
-- [`AGENTS.md`](AGENTS.md) — usage guidance and suggested audit order
-- [`skills-index.json`](skills-index.json) — the skill list as JSON
-- Web version with structured data: **https://gaznil.github.io/seo-skills-by-gaznil/**
-
-## How this was built
-
-1. **One skill per purpose.** Every candidate was opened and read. Anything duplicating a job another skill already did was excluded, however popular it was.
-2. **No collisions.** All 81 names were checked against each other and against the widely-installed SEO packs, so nothing silently shadows anything.
-3. **No dead ends.** Every `see also` reference was traced. Missing targets were either added or aliased below.
-4. **Provenance verified.** Every skill was matched to a licensed upstream repo. Three skills that could not be traced were deliberately left out.
-
-### Naming aliases
-
-| Referenced as | Use instead |
-|---|---|
-| `schema` | `schema-markup` |
-| `generative-engine-optimization` | `ai-seo` |
-| `url-slug-generator` | `url-structure` |
-| `howto-section-generator` | `featured-snippet` |
-
-### Version note
-
-Skills are pinned at the versions in this repo. A few sit slightly behind their upstream, which is deliberate — the set is tested as a whole. Check the source repos for bleeding-edge copies.
+[`llms.txt`](llms.txt) · [`llms-full.txt`](llms-full.txt) · [`AGENTS.md`](AGENTS.md) · [`skills-index.json`](skills-index.json) · [Web version](https://gaznil.github.io/seo-skills-by-gaznil/)
 
 ---
 
-## Honestly not covered
+**Found it useful? [Star the repo](https://github.com/gaznil/seo-skills-by-gaznil)** · [Suggest a skill or report a problem](https://github.com/gaznil/seo-skills-by-gaznil/issues)
 
-Three areas have no good implementation anywhere in the ecosystem, so they are not here either:
-
-- **Log file analysis** — how Googlebot actually crawls your site
-- **Site migration SEO** — the highest-risk work in the field
-- **Penalty and manual action recovery**
-
-If you build one of these, it belongs in this space.
-
----
-
-## Licence
-
-MIT. Last updated 20 August 2026.
-
-<sub>Assembled by Gaznil from MIT-licensed work by <a href="https://github.com/kostja94/marketing-skills">kostja94</a>, <a href="https://github.com/agricidaniel/claude-blog">AgriciDaniel</a> (claude-blog, claude-seo), <a href="https://github.com/coreyhaines31/marketingskills">Corey Haines</a> and <a href="https://github.com/addyosmani/web-quality-skills">Addy Osmani</a>. Original copyright notices retained in <a href="NOTICE.md">NOTICE.md</a>.</sub>
+<sub>Curated and maintained by Gaznil. MIT, except three CC BY 4.0 skills. Includes adapted open-source work; <a href="NOTICE.md">credits and licences</a>.</sub>

@@ -43,7 +43,7 @@ This document focuses on the cluster-specific overlay.
 | Depth | Broad but substantive; each section can stand alone |
 | Outgoing links | One contextual link to every spoke |
 | Incoming links | One contextual link from every spoke |
-| Internal-link density | 8 to 12 internal links total (cluster-internal plus existing-site links) |
+| Internal-link density | One link to every spoke, plus only as many existing-site links as fit naturally |
 | Schema | `Article` plus `BreadcrumbList` plus `ItemList` (the spokes) |
 
 The pillar is written first during execution so that every spoke can link to
@@ -118,7 +118,7 @@ across more than one source post.
 
 | Post type | Min outgoing | Min incoming | Max total internal |
 |-----------|--------------|--------------|--------------------|
-| Pillar | One per spoke | One per spoke | 12 |
+| Pillar | One per spoke | One per spoke | Dynamic: at least `spoke_count`, plus existing-site links only when useful |
 | Spoke | 3 (pillar + 2 siblings) | 2 (pillar + 1 sibling) | 7 |
 
 ## Schema markup strategy
@@ -202,3 +202,45 @@ Verify before execution:
 If a violation is detected during planning, the planner must adjust before
 execution. Run `/blog cannibalization` after execution as an independent
 audit pass.
+
+## `cluster-plan.json` schema
+
+```json
+{
+  "seed_keyword": "<seed>",
+  "generated_at": "YYYY-MM-DDTHH:MM:SSZ",
+  "pillar": {
+    "id": "P",
+    "title": "Title of the pillar",
+    "primary_keyword": "broadest keyword",
+    "secondary_keywords": ["..."],
+    "search_volume_estimate": "high|medium|low",
+    "template": "pillar-page",
+    "word_count_target": 3000,
+    "cluster": "pillar"
+  },
+  "clusters": [
+    {
+      "name": "Cluster A: Theme",
+      "intent": "informational|commercial|transactional",
+      "color": "#2563eb",
+      "posts": [
+        {
+          "id": "A1",
+          "title": "Post title",
+          "primary_keyword": "long-tail keyword",
+          "secondary_keywords": ["..."],
+          "search_volume_estimate": "high|medium|low",
+          "template": "how-to-guide",
+          "word_count_target": 1500,
+          "links_to": ["P", "A2"],
+          "links_from": ["P", "A2"]
+        }
+      ]
+    }
+  ],
+  "total_posts": 9,
+  "total_interlinks": 23,
+  "estimated_total_words": 18000
+}
+```

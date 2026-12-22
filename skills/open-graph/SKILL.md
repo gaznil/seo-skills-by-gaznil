@@ -1,45 +1,40 @@
 ---
 name: open-graph
-description: When the user wants to add or optimize Open Graph metadata for social sharing. Also use when the user mentions "Open Graph," "og:tags," "og:title," "og:image," "og:description," "Facebook preview," "LinkedIn preview," or "social share preview." For X (Twitter) link previews, use twitter-cards. For SERP title/description, use title-tag and meta-description.
+description: "Audits and implements Open Graph metadata (og:title, og:type, og:image, og:url, og:description) for social link previews on Facebook, LinkedIn, and messaging apps. For full metadata lifecycle use page-metadata; for X cards use twitter-cards."
 metadata:
-  version: 1.1.0
+  version: 2.0.0
 ---
 
 # SEO On-Page: Open Graph
 
-Guides implementation of Open Graph meta tags for social media previews (Facebook, LinkedIn, Slack, Discord, etc.). Pages with proper OG tags get 2–3× more clicks than bare URL links.
+Owns Open Graph writing and implementation rules for social previews. **page-metadata** owns the full-page lifecycle and release verification.
 
-**When invoking**: On **first use**, if helpful, open with 1–2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
+## Scope and essential tags
 
-## Scope (Social Sharing)
-
-- **Open Graph**: Facebook-originated protocol; controls preview card when links are shared on social platforms
-
-## The 4 Essential Tags
-
-Every shareable page requires these minimum tags:
+Every shareable page requires the 4 **Open Graph Protocol required** properties (`og:title`, `og:type`, `og:image`, `og:url`), plus practically essential `og:description`:
 
 ```html
 <meta property="og:title" content="Your Page Title">
-<meta property="og:description" content="Your description">
+<meta property="og:type" content="website">
 <meta property="og:image" content="https://yourdomain.com/image.png">
 <meta property="og:url" content="https://yourdomain.com/page">
+<meta property="og:description" content="Your description">
 ```
 
-| Tag | Guideline |
-|-----|-----------|
-| **og:title** | Keep under 60 chars; compelling; match page content |
-| **og:description** | 150–200 chars; conversion-focused |
-| **og:image** | Absolute URL (https://); 1200×630px recommended |
-| **og:url** | Canonical URL; deduplicates shares |
+| Tag | Requirement | Guideline |
+|-----|-------------|-----------|
+| **og:title** | Spec required | Concise and useful in a sharing context; same page identity as SEO title |
+| **og:type** | Spec required | Core OGP types: `website`, `article`, `video.other` (`video.movie`, `video.episode`, `video.tv_show`), `profile` (`product` is a platform commerce extension) |
+| **og:image** | Spec required | Absolute HTTPS URL; representative of the page; include dimensions when known |
+| **og:url** | Spec required | Stable public page identity matching the canonical URL |
+| **og:description** | Recommended | Accurate social summary; may differ from meta description without changing page identity |
 
 ## Recommended Additional Tags
 
 | Tag | Purpose |
 |-----|---------|
-| **og:type** | Content type: `website`, `article`, `video`, `product` |
 | **og:site_name** | Website name; displayed separately from title |
-| **og:image:width** / **og:image:height** | Image dimensions (1200×630px) |
+| **og:image:width** / **og:image:height** | Image dimensions (e.g., `1200x630` px) |
 | **og:image:alt** | Alt text for accessibility |
 | **og:locale** | Language/territory (e.g., `en_US`); for multilingual sites |
 
@@ -47,9 +42,9 @@ Every shareable page requires these minimum tags:
 
 | Item | Guideline |
 |------|-----------|
-| **Size** | 1200×630px (1.91:1 ratio) for Facebook, LinkedIn, WhatsApp |
-| **Format** | JPG, PNG, WebP; under 5MB |
-| **URL** | Absolute URL with https://; no relative paths |
+| **Size** | Use a high-resolution image and verify the target platforms' current requirements; 1200×630 is a common cross-platform starting point |
+| **Format** | Use a platform-supported web image format and verify the deployed response |
+| **URL** | Absolute URL with `` `https://` ``; no relative paths |
 | **Unique** | One unique image per page when possible |
 
 ## Common Mistakes
@@ -58,6 +53,8 @@ Every shareable page requires these minimum tags:
 - Images too small or wrong aspect ratio
 - Empty or placeholder values
 - Missing og:url (canonical)
+- Reusing a generic logo or unrelated image when a representative page image is available
+- Copying SEO title/description mechanically when the share context needs different wording
 
 ## Implementation
 
@@ -96,13 +93,18 @@ export const metadata = {
 - **Facebook**: [Sharing Debugger](https://developers.facebook.com/tools/debug/)
 - **LinkedIn**: [Post Inspector](https://www.linkedin.com/post-inspector/)
 
+Preview services cache metadata. Test the deployed absolute URL and refresh the cache when supported. Also inspect the raw initial HTML; a client-only tag insertion may not be available to every scraper.
+
+## Consistency boundary
+
+Open Graph and SEO metadata may use different copy because search and social feeds are different contexts. They must still identify the same page, describe the same product or content, and avoid unsupported claims. Do not require string equality.
+
 ## Related Skills
 
-- **social-share-generator**: Share buttons use OG tags for rich previews when users share; OG must be set for share buttons to show proper cards
-- **article-page-generator**: Use og:type `article` for article/post pages; article-specific tags (published_time, author)
-- **page-metadata**: Hreflang, other meta tags
-- **title-tag**: Title tag often mirrors og:title
-- **meta-description**: Meta description often mirrors og:description
+- [Bricks](https://github.com/kostja94/bricks) (`social-share-generator`): Share buttons use OG tags for rich previews when users share; OG must be set for share buttons to show proper cards
+- [Pagina](https://github.com/kostja94/pagina) (`article-page-generator`): Use og:type `article` for article/post pages; article-specific tags (published_time, author)
+- **page-metadata**: Full lifecycle, source-of-truth implementation, and production validation
+- **title-tag**, **meta-description**: Search copy; may differ while preserving page identity
 - **twitter-cards**: Twitter uses OG as fallback; add Twitter-specific tags for best results
 - **canonical-tag**: og:url should match canonical URL
-- **og-image-generator**: Programmatic OG image generation — 6 visual styles (Terminal/CLI, Magazine Editorial, Swiss Minimal, Pixel Retro, Brutalist, Newspaper), Satori+resvg, Puppeteer, AI image generation tools, and Agent-Native content-aware workflow. This skill covers how to SET the image tag; og-image-generator covers how to CREATE the image.
+- [og-image-generator](https://github.com/kostja94/social-cards-skills/tree/main/og-image-generator) *(companion repo: `social-cards-skills`)*: Programmatic OG image generation — 6 visual styles (Terminal/CLI, Magazine Editorial, Swiss Minimal, Pixel Retro, Brutalist, Newspaper), Satori+resvg, Puppeteer, and AI image workflows. This skill covers how to SET the image tag; the companion skill covers how to CREATE the image.

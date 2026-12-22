@@ -18,7 +18,7 @@ Legacy hostname also works: `https://www.googleapis.com/pagespeedonline/v5/runPa
 
 Response contains `loadingExperience` (URL-level CrUX), `originLoadingExperience` (origin CrUX), and `lighthouseResult` with category scores and audit details.
 
-**Note:** Google has signaled intent to remove CrUX from PSI, but as of April 2026 CrUX field
+**Note:** Google has signaled intent to remove CrUX from PSI, but as of November 2026 CrUX field
 data (`loadingExperience`, `originLoadingExperience`) is still returned in PSI responses. The
 standalone CrUX API is the recommended long-term solution for field data; use PSI primarily
 for Lighthouse lab scores.
@@ -52,7 +52,7 @@ for Lighthouse lab scores.
 
 Same request format as CrUX API. Returns up to **40 weekly collection periods** (~10 months)
 as timeseries arrays (`p75s[]`, `densities[]`). Default is 25; configurable via
-`collectionPeriodCount` parameter (range: 1-40).
+`collectionPeriodCount` parameter (range: 1-40). Use `crux_history.py --periods N`.
 
 - Updated **Mondays** ~04:00 UTC.
 - Each period = 28-day rolling average ending on a Sunday.
@@ -62,7 +62,7 @@ as timeseries arrays (`p75s[]`, `densities[]`). Default is 25; configurable via
 
 ## Core Web Vitals Thresholds
 
-Current as of March 2026. INP replaced FID on March 12, 2024.
+Verified November 2026. INP replaced FID on March 12, 2024.
 
 **Core Web Vitals (the 3 official CWV):**
 
@@ -91,12 +91,12 @@ Current as of March 2026. INP replaced FID on March 12, 2024.
 |-------|------|-------------|
 | `startDate` | string | Required. YYYY-MM-DD |
 | `endDate` | string | Required. YYYY-MM-DD |
-| `dimensions` | string[] | `query`, `page`, `country`, `device`, `date`, `searchAppearance` |
-| `type` | string | `web`, `image`, `video`, `news`, `discover`, `googleNews` |
-| `dimensionFilterGroups` | object[] | Filter groups with `dimension`, `operator`, `expression` |
+| `dimensions` | string[] | `query`, `page`, `country`, `device`, `date`, `searchAppearance`, `brandedClassification` (added 2026-11-16) |
+| `type` | string | `web`, `image`, `video`, `news`, `discover`, `googleNews`, `webMultimodal` (added 2026-11-16: Lens, Circle to Search, image uploads) |
+| `dimensionFilterGroups` | object[] | Filter groups with `dimension`, `operator`, `expression`, or `filterLists` (added 2026-11-16 for multi-country/multi-device filters) |
 | `rowLimit` | int | 1-25000 (default: 1000) |
 | `startRow` | int | Pagination offset (default: 0) |
-| `dataState` | string | `final` (default), `all`, `hourly_all` (April 2025, requires `HOUR` dimension) |
+| `dataState` | string | `final` (default), `all`, `hourly_all` (April 2025, requires `hour` dimension) |
 
 ### Filter Operators
 `contains`, `equals`, `notContains`, `notEquals`, `includingRegex`, `excludingRegex`
@@ -104,8 +104,19 @@ Current as of March 2026. INP replaced FID on March 12, 2024.
 ### Response Fields
 Each row: `keys[]`, `clicks`, `impressions`, `ctr`, `position`.
 
-- Data lag by `dataState`: `final` = ~2-3 days; `all` = shorter lag; `hourly_all` = few hours (April 2025). Retention: ~16 months.
+- Data lag by `dataState`: `final` = ~2-3 days; `all` = shorter lag; `hourly_all` = few hours (April 2025). Retention: ~16 months. Use `gsc_query.py --data-state hourly_all --dimensions date,hour,...`.
 - Country codes are **ISO 3166-1 alpha-3** (e.g., `USA`, `GBR`).
+- The dedicated generative-AI Search and Discover reports are Search Console
+  UI views. Google's August 31 update says they rolled out to all websites
+  worldwide. They are not an extra `type` or
+  `searchAppearance` value documented for this endpoint. Do not synthesize
+  clicks or queries from those reports or claim this API isolates AI Overviews
+  and AI Mode.
+- Google's July 29 Search Central announcement says Instagram, TikTok, X, and
+  YouTube platform properties are globally available, while the current Help
+  Center still says gradual rollout. Verify availability in the account. Do not
+  promise that this endpoint supports their dedicated reports until Google
+  publishes API documentation.
 
 ---
 
@@ -136,7 +147,10 @@ Each row: `keys[]`, `clicks`, `impressions`, `ctr`, `position`.
 
 ---
 
-## GA4 Data API v1beta
+## Google Analytics Data API v1
+
+This integration uses the `google.analytics.data_v1beta` Python client
+namespace and its beta endpoint. The product documentation is Data API v1.
 
 **Base URL:** `https://analyticsdata.googleapis.com/v1beta`
 
@@ -184,15 +198,17 @@ Each entity includes `name`, `type`, `salience` (0-1), `sentiment`, and `metadat
 
 ## YouTube Data API v3
 
-YouTube mentions correlate strongly with AI citation visibility (GEO research).
+YouTube results can support relevant media research and cross-platform
+distribution. Third-party visibility correlations are observational and do not
+establish a Google ranking or citation requirement.
 
 | Method | Quota Cost | Description |
 |--------|-----------|-------------|
-| `search.list` | 100 units | Search videos matching a query |
+| `search.list` | 1 unit per call, own bucket (default 100 calls/day) | Search videos matching a query |
 | `videos.list` | 1 unit | Video details, statistics, tags |
 | `channels.list` | 1 unit | Channel info, subscriber count |
 
-Default quota: **10,000 units/day** (free). API key only, no OAuth needed.
+Default quota: `search.list` has its own bucket of **100 calls/day** (1 unit per call); other endpoints share **10,000 units/day** (free). Source: https://developers.google.com/youtube/v3/determine_quota_cost (read 2026-10-12). API key only, no OAuth needed.
 
 ---
 
@@ -202,8 +218,15 @@ Gold-standard source for keyword search volume. Methods: **GenerateKeywordIdeas*
 from seeds), **GenerateKeywordHistoricalMetrics** (volume for specific keywords), and
 **GenerateKeywordForecastMetrics** (future projections). Returns volume, competition, CPC bids.
 
-**Current API version:** v23.1 (released Feb 25, 2026). Monthly release cadence since Jan 2026.
-Any version below v20 is sunset. Update versioned endpoint paths accordingly.
+**Current API version guidance:** Google Ads API moved to a twice-monthly
+release cadence with v26 (2026-10-14), v26.1 (2026-10-28), v26.2
+(2026-11-11), and v26.3 (2026-12-09); v25.x remains supported until August 2027 and v26.x until
+November 2027. Check the release notes and support table together before
+changing a client or versioned path. The repository's existing client
+constraint may lag the current Python package, so validate Keyword Plan
+compatibility offline:
+https://developers.google.com/google-ads/api/docs/release-notes
+https://developers.google.com/google-ads/api/docs/sunset-dates
 
 - Without active ad spend, volumes are **bucketed ranges** ("1K-10K") not exact numbers
 - `competition` measures **advertiser competition**, not organic difficulty

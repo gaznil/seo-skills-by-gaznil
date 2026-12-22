@@ -8,16 +8,16 @@
 - [Person Schema Properties](#person-schema-properties)
 - [Experience Signal Markers](#experience-signal-markers)
 - [Trust Indicators](#trust-indicators)
-- [September 2025 QRG Key Principle](#september-2025-qrg-key-principle)
+- [December 2026 QRG Key Principle](#december-2026-qrg-key-principle)
 - [E-E-A-T Scoring Rubric](#e-e-a-t-scoring-rubric)
-- [E-E-A-T Applies to ALL Queries (December 2025)](#e-e-a-t-applies-to-all-queries-december-2025)
+- [E-E-A-T Framing by Topic Risk](#e-e-a-t-framing-by-topic-risk)
 - [E-E-A-T Signals by Content Type](#e-e-a-t-signals-by-content-type)
 
 ## Named Author Attribution
 
-Every blog post requires a named human author. Anonymous or generic attribution
-destroys trust signals and triggers quality demotion in both traditional search
-and AI systems.
+A named accountable author or editor is strongly preferred for every blog post.
+Organization attribution is acceptable when the organization is the accountable
+publisher and the page also exposes clear editorial ownership.
 
 ### Never Use
 
@@ -29,12 +29,26 @@ and AI systems.
 | "Editor" | Not an author signal |
 | No byline | Worst case: page appears authorless |
 
-### Required
+### Preferred
 
 - Full real name (first + last)
-- Consistent name slug across the site (e.g., `/author/sarah-chen`)
+- Crawlable author or profile page with a stable URL
 - Same name used on social profiles linked via `sameAs`
 - One author per post (co-authors acceptable with both named)
+
+### Authorship Integrity (Google helpful-content page, updated 2026-10-05)
+
+Source: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+(Last updated 2026-10-05 UTC; see `google-landscape-2026.md` for the full
+Who/How/Why summary and update-lifecycle rules).
+
+- Use real, verifiable authorship (bylines and author pages where readers expect
+  them). Fabricating creator profiles (AI headshots, invented names, false
+  credentials) is a form of deception; when no individual author exists, credit
+  the real publisher or editorial team.
+- Update `dateModified` only after substantive content changes, disclose AI
+  assistance where readers expect it (`using-gen-ai-content`, 2026-10-01), and
+  treat E-E-A-T as an editorial integrity lens rather than a ranking factor.
 
 ---
 
@@ -77,7 +91,8 @@ and AI systems.
 
 ## Author Page Requirements
 
-Every named author must have a dedicated author page at `/author/{name-slug}`.
+Every named author should have a crawlable author or profile page. The URL path
+can follow the site's existing information architecture.
 
 ### Page Must Include
 
@@ -127,7 +142,9 @@ Every named author must have a dedicated author page at `/author/{name-slug}`.
 
 The Person schema embedded in BlogPosting and on author pages.
 
-| Property | Required | Description | Example |
+The "This project" column is the house convention for author pages. Google's Article documentation recommends only `author.name` and `author.url`; the other properties are optional trust signals, not requirements.
+
+| Property | This project | Description | Example |
 |----------|----------|-------------|---------|
 | `@type` | Yes | Always "Person" | `"Person"` |
 | `@id` | Yes | Stable URI with fragment | `"https://example.com/author/sarah-chen#person"` |
@@ -172,17 +189,19 @@ The Person schema embedded in BlogPosting and on author pages.
 
 ---
 
-## Experience Signal Markers
+## Supported First-Hand Evidence
 
-Phrases that demonstrate first-hand experience. Use these naturally throughout
-content to signal genuine expertise to both human readers and quality raters.
+First-hand claims can add value only when they are true and supported by
+methodology, measurements, screenshots, records, or other inspectable evidence.
+Never add first-person phrasing merely to earn E-E-A-T points. Neutral,
+well-sourced explainers are valid.
 
 ### Use These Patterns
 
-| Pattern | When to Use |
+| Pattern | Use Only When |
 |---------|-------------|
-| "When we tested..." | Describing an experiment or A/B test |
-| "In our experience..." | Sharing practitioner insight |
+| "When we tested..." | The test setup, sample, and result can be described |
+| "In our experience..." | The relevant work and observation can be substantiated |
 | "After implementing this for [client]..." | Case study context |
 | "Over the past [N] years, I've found..." | Long-term observation |
 | "Here's what our data shows..." | Introducing proprietary findings |
@@ -202,14 +221,14 @@ content to signal genuine expertise to both human readers and quality raters.
 | "Everyone agrees..." | Unfalsifiable |
 | "Trust us when we say..." | Demands trust rather than earning it |
 | Generic "top tips" language | Could have been written by anyone |
-| No first-person perspective | Reads like encyclopedia, not experience |
+| Unsupported first-person claim | Performs experience without evidence |
 | "In this article, we will..." | Filler, not experience signal |
 
 ---
 
 ## Trust Indicators
 
-Trust is the most important member of the E-E-A-T family (September 2025 QRG).
+Trust is the most important member of the E-E-A-T family (December 2026 QRG).
 Trust encompasses and validates all other signals.
 
 ### Site-Level Trust Signals
@@ -218,7 +237,7 @@ Trust encompasses and validates all other signals.
 |--------|----------|----------------|
 | Contact page | Critical | Real email, phone, or contact form |
 | About page | Critical | Company/author info, mission, team |
-| Privacy policy | Critical | Required by law in most jurisdictions |
+| Privacy policy | Critical | Required depending on jurisdiction, tracking, and data collection |
 | Terms of service | High | Legal framework for content use |
 | Editorial policy | High | How content is created, reviewed, updated |
 | Physical address | High (local) | Required for LocalBusiness, helpful for all |
@@ -237,13 +256,25 @@ Trust encompasses and validates all other signals.
 | Expert review | "Reviewed by [Expert Name], [credentials]" |
 | Date transparency | Publish date AND last updated date visible |
 
-**Trustworthiness requires the FLOW evidence triple.** Experience and authority signals only land when the underlying claims are verifiable: year anchor in prose, inline citation with publisher and title, URL with retrieval date in the source block. See `flow-alignment.md`.
+**Trustworthiness requires source fidelity and claim-appropriate provenance.**
+Experience and authority signals only land when the underlying claims are
+verifiable. Include source identity, relevant dates, methodology, limitations,
+stable URLs, and retrieval notes when those details are needed to identify or
+interpret the evidence. No fixed citation form is required. See
+`flow-alignment.md`.
 
 ---
 
-## September 2025 QRG Key Principle
+## December 2026 QRG Key Principle
 
-Google's Quality Rater Guidelines (September 2025 revision) established:
+Google's Quality Rater Guidelines were revised on December 10, 2026 (189 pages,
+checked 2026-12-15). The change log lists clearer guidance on query
+interpretation and intent, rating guidance for multi-part queries, and Page
+Quality guidance for outdated content and mildly misleading content. The
+September 11, 2025 revision before it updated the YMYL definitions, including
+"YMYL Government, Civics & Society."
+
+The E-E-A-T framing is stable. The December 2026 revision still says:
 
 > "Trust is the most important member of the E-E-A-T family because untrustworthy
 > pages have low E-E-A-T no matter how Experienced, Expert, or Authoritative they
@@ -257,8 +288,11 @@ Trust is the foundation; the other three factors build on it.
 
 ## E-E-A-T Scoring Rubric
 
-| Factor | Weight | Key Signals |
-|--------|--------|-------------|
+These are internal scoring weights for the claude-blog quality rubric. Google
+does not publish numeric E-E-A-T weights.
+
+| Factor | Internal Weight | Key Signals |
+|--------|-----------------|-------------|
 | Experience | 20% | First-hand knowledge, original content, case studies, personal testing, process documentation |
 | Expertise | 25% | Credentials, technical depth, accuracy, comprehensiveness, professional background |
 | Authoritativeness | 25% | Industry recognition, external citations, backlinks, reputation, speaking/publication history |
@@ -276,22 +310,28 @@ Trust Assessment → If Low → Cap at "Low E-E-A-T"
 
 ---
 
-## E-E-A-T Applies to ALL Queries (December 2025)
+## E-E-A-T Framing by Topic Risk
 
-The December 2025 core update expanded E-E-A-T evaluation beyond YMYL topics
-to all competitive queries. This means:
+Helpful, trustworthy content matters broadly, but evidence expectations scale
+with topic risk and likely user harm. YMYL topics still carry the highest
+scrutiny.
 
-- **Before December 2025**: E-E-A-T scrutiny primarily for health, finance, legal,
-  safety topics (Your Money or Your Life).
-- **After December 2025**: Any query where multiple pages compete for ranking now
-  undergoes E-E-A-T evaluation. This includes technology, marketing, entertainment,
-  hobby, and general informational content.
+- **Highest risk**: health, finance, legal, safety, elections, civics, and other
+  YMYL topics need strong credentials, sourcing, review, and harm-prevention
+  language.
+- **Medium risk**: technical, business, and product guidance needs evidence
+  proportionate to the claim and potential harm. First-hand testing and a
+  transparent methodology are required when the article claims a test or
+  recommends a consequential action; neutral sourced analysis can rely on
+  current, appropriate sources without inventing personal experience.
+- **Lower risk**: hobby and entertainment topics still benefit from experience
+  signals, but they do not need the same proof burden as health or finance.
 
 ### Practical Impact
 
-A blog post about "best mechanical keyboards" now faces the same E-E-A-T
-scrutiny as a post about "best health insurance plans." Author credentials,
-first-hand testing, original photography, and trust signals all matter.
+A blog post about "best mechanical keyboards" should show first-hand testing and
+transparent recommendations. A post about "best health insurance plans" needs a
+much higher bar for credentials, review, sourcing, and legal or financial caveats.
 
 ---
 

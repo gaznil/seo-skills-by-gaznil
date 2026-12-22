@@ -1,0 +1,364 @@
+{
+ "sources": {
+  "kostja94/marketing-skills": {
+   "license": "MIT",
+   "skills": {
+    "title-tag": "skills/seo/on-page/title",
+    "meta-description": "skills/seo/on-page/description",
+    "heading-structure": "skills/seo/on-page/heading",
+    "page-metadata": "skills/seo/on-page/metadata",
+    "canonical-tag": "skills/seo/technical/canonical",
+    "robots-txt": "skills/seo/technical/robots",
+    "xml-sitemap": "skills/seo/technical/sitemap",
+    "site-crawlability": "skills/seo/technical/crawlability",
+    "local-seo": "skills/seo/local",
+    "content-optimization": "skills/seo/content/content-optimization",
+    "core-web-vitals": "skills/seo/technical/core-web-vitals",
+    "eeat-signals": "skills/seo/content/eeat-signals",
+    "entity-seo": "skills/seo/entity-seo",
+    "featured-snippet": "skills/seo/on-page/featured-snippet",
+    "indexing": "skills/seo/technical/indexing",
+    "indexnow": "skills/seo/technical/indexnow",
+    "internal-links": "skills/seo/on-page/internal-links",
+    "mobile-friendly": "skills/seo/technical/mobile-friendly",
+    "open-graph": "skills/seo/on-page/open-graph",
+    "parasite-seo": "skills/seo/parasite-seo",
+    "rendering-strategies": "skills/seo/technical/rendering-strategies",
+    "serp-features": "skills/seo/on-page/serp-features",
+    "twitter-cards": "skills/seo/on-page/twitter-cards",
+    "url-structure": "skills/seo/on-page/url-structure",
+    "video-optimization": "skills/seo/on-page/video-optimization",
+    "seo-strategy": "skills/strategies/structure/seo",
+    "keyword-research": "skills/research/keyword-research"
+   },
+   "files": {
+    "skills/research/keyword-discovery/SKILL.md": "skills/keyword-research/references/discovery.md",
+    "skills/research/keyword-clustering/SKILL.md": "skills/keyword-research/references/clustering.md",
+    "skills/research/keyword-opportunity/SKILL.md": "skills/keyword-research/references/opportunity.md",
+    "skills/research/keyword-mapping/SKILL.md": "skills/keyword-research/references/mapping.md"
+   }
+  },
+  "agricidaniel/claude-blog": {
+   "license": "MIT",
+   "skills": {
+    "blog": "skills/blog",
+    "blog-analyze": "skills/blog-analyze",
+    "blog-audio": "skills/blog-audio",
+    "blog-audit": "skills/blog-audit",
+    "blog-brand": "skills/blog-brand",
+    "blog-brief": "skills/blog-brief",
+    "blog-calendar": "skills/blog-calendar",
+    "blog-cannibalization": "skills/blog-cannibalization",
+    "blog-chart": "skills/blog-chart",
+    "blog-cluster": "skills/blog-cluster",
+    "blog-decay": "skills/blog-decay",
+    "blog-discourse": "skills/blog-discourse",
+    "blog-factcheck": "skills/blog-factcheck",
+    "blog-flow": "skills/blog-flow",
+    "blog-geo": "skills/blog-geo",
+    "blog-google": "skills/blog-google",
+    "blog-image": "skills/blog-image",
+    "blog-locale-audit": "skills/blog-locale-audit",
+    "blog-localize": "skills/blog-localize",
+    "blog-multilingual": "skills/blog-multilingual",
+    "blog-notebooklm": "skills/blog-notebooklm",
+    "blog-outline": "skills/blog-outline",
+    "blog-persona": "skills/blog-persona",
+    "blog-repurpose": "skills/blog-repurpose",
+    "blog-rewrite": "skills/blog-rewrite",
+    "blog-schema": "skills/blog-schema",
+    "blog-seo-check": "skills/blog-seo-check",
+    "blog-strategy": "skills/blog-strategy",
+    "blog-style": "skills/blog-style",
+    "blog-taxonomy": "skills/blog-taxonomy",
+    "blog-translate": "skills/blog-translate",
+    "blog-write": "skills/blog-write"
+   },
+   "files": {
+    "agents": "agents",
+    "scripts": "scripts",
+    "data/google-updates.json": "data/google-updates.json",
+    "data/language-profiles.json": "data/language-profiles.json",
+    "requirements.txt": "scripts/requirements-blog.txt",
+    "data": "skills/blog/data"
+   }
+  },
+  "agricidaniel/claude-seo": {
+   "license": "MIT",
+   "skills": {
+    "seo-agentic": "skills/seo-agentic",
+    "seo-backlinks": "skills/seo-backlinks",
+    "seo-cluster": "skills/seo-cluster",
+    "seo-content-brief": "skills/seo-content-brief",
+    "seo-drift": "skills/seo-drift",
+    "seo-ecommerce": "skills/seo-ecommerce",
+    "seo-hreflang": "skills/seo-hreflang",
+    "seo-images": "skills/seo-images",
+    "seo-maps": "skills/seo-maps",
+    "seo-shopify": "skills/seo-shopify",
+    "seo-sxo": "skills/seo-sxo"
+   },
+   "files": {
+    "skills/seo/references": "skills/seo/references",
+    "scripts": "skills/seo/scripts",
+    "data": "skills/seo/data",
+    "schema": "skills/seo/schema",
+    "requirements.txt": "skills/seo/requirements.txt",
+    ".claude-plugin/plugin.json": "skills/seo/runtime-plugin.json",
+    "LICENSE": "skills/seo/LICENSE.txt",
+    "skills/seo-geo/references/google-ai-optimization-guide.md": "skills/seo/references/google-ai-optimization-guide.md",
+    "skills/seo-dataforseo/references/cost-tiers.md": "skills/seo/references/cost-tiers.md",
+    "skills/seo-schema/references/deprecated-types-2024-2026.md": "skills/seo/references/deprecated-types-2024-2026.md"
+   }
+  },
+  "coreyhaines31/marketingskills": {
+   "license": "MIT",
+   "skills": {
+    "ab-testing": "skills/ab-testing",
+    "ai-seo": "skills/ai-seo",
+    "analytics": "skills/analytics",
+    "attribution": "skills/attribution",
+    "competitors": "skills/competitors",
+    "content-strategy": "skills/content-strategy",
+    "copywriting": "skills/copywriting",
+    "cro": "skills/cro",
+    "directory-submissions": "skills/directory-submissions",
+    "programmatic-seo": "skills/programmatic-seo",
+    "public-relations": "skills/public-relations",
+    "seo-audit": "skills/seo-audit",
+    "site-architecture": "skills/site-architecture",
+    "link-building": "skills/link-building",
+    "schema-markup": "skills/schema"
+   }
+  },
+  "addyosmani/web-quality-skills": {
+   "license": "MIT",
+   "skills": {
+    "accessibility": "skills/accessibility"
+   }
+  },
+  "romeoseo/seo-skills": {
+   "license": "MIT",
+   "skills": {
+    "site-migration": "skills/site-migration-check",
+    "ai-shopping-visibility": "skills/ai-shopping-visibility",
+    "local-ai-visibility": "skills/local-ai-visibility"
+   }
+  },
+  "afeezadebayo/technical-seo-skills": {
+   "license": "CC-BY-4.0",
+   "skills": {
+    "log-file-analysis": "log-file-analysis",
+    "redirects-status-codes": "redirects-status-codes",
+    "faceted-navigation": "faceted-navigation-parameters"
+   }
+  }
+ },
+ "replace": {
+  "*": [],
+  "agricidaniel/claude-seo": [
+   [
+    "${CLAUDE_PLUGIN_ROOT}/skills/seo-dataforseo/references/cost-tiers.md",
+    "${CLAUDE_SKILL_DIR}/../seo/references/cost-tiers.md"
+   ],
+   [
+    "${CLAUDE_PLUGIN_ROOT}/skills/seo-geo/references/google-ai-optimization-guide.md",
+    "${CLAUDE_SKILL_DIR}/../seo/references/google-ai-optimization-guide.md"
+   ],
+   [
+    "${CLAUDE_PLUGIN_ROOT}/skills/seo-schema/references/deprecated-types-2024-2026.md",
+    "${CLAUDE_SKILL_DIR}/../seo/references/deprecated-types-2024-2026.md"
+   ],
+   [
+    "${CLAUDE_PLUGIN_ROOT}/skills/",
+    "${CLAUDE_SKILL_DIR}/../"
+   ],
+   [
+    "${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo",
+    "${CLAUDE_SKILL_DIR}/../seo/scripts/claude-seo"
+   ]
+  ],
+  "coreyhaines31/marketingskills": [
+   [
+    "../../tools/integrations/",
+    "https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/"
+   ],
+   [
+    "../../../tools/integrations/",
+    "https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/"
+   ],
+   [
+    "see schema.",
+    "see schema-markup."
+   ]
+  ],
+  "accessibility": [
+   [
+    "../web-quality-audit/SKILL.md",
+    "https://github.com/addyosmani/web-quality-skills/blob/main/skills/web-quality-audit/SKILL.md"
+   ]
+  ],
+  "keyword-research": [
+   [
+    "Read the relevant sibling skills by name from the installed collection or local repository.",
+    "Read the matching file in `references/` for each step you need."
+   ],
+   [
+    "| Request | Skill | Handoff |",
+    "| Request | Reference | Handoff |"
+   ],
+   [
+    "By default, skip US search volume and keyword prioritization. Run keyword-opportunity for US rankings only when requested and suitable third-party data is available. Otherwise pass clusters directly to mapping.",
+    "Prioritize only with real data (Search Console, Keyword Planner or a named third-party source). Without it, pass clusters directly to mapping and say volume is unknown."
+   ],
+   [
+    "For US research, collect market volume and rank opportunities only on explicit request with suitable third-party market data. If those data are unavailable, report the dependency and skip ranking.",
+    "Collect market volume and rank opportunities only with suitable market data. If those data are unavailable, report the dependency and skip ranking."
+   ],
+   [
+    "If a sibling skill is unavailable, identify",
+    "If evidence for a step is unavailable, identify"
+   ],
+   [
+    "| keyword-discovery |",
+    "| [discovery](references/discovery.md) |"
+   ],
+   [
+    "| keyword-clustering |",
+    "| [clustering](references/clustering.md) |"
+   ],
+   [
+    "| keyword-opportunity |",
+    "| [opportunity](references/opportunity.md) |"
+   ],
+   [
+    "| keyword-mapping |",
+    "| [mapping](references/mapping.md) |"
+   ]
+  ]
+ },
+ "rename": {
+  "kostja94/marketing-skills": {
+   "schema": "schema-markup",
+   "localization-strategy": "blog-localize",
+   "translation": "blog-translate",
+   "image-optimization": "seo-images",
+   "generative-engine-optimization": "ai-seo",
+   "website-structure": "site-architecture",
+   "backlink-analysis": "seo-backlinks",
+   "article-content": "blog-write",
+   "seo-monitoring": "google-search-console",
+   "url-slug-generator": "url-structure",
+   "directory-submission": "directory-submissions"
+  },
+  "coreyhaines31/marketingskills": {
+   "schema": "schema-markup"
+  },
+  "agricidaniel/claude-seo": {
+   "seo-schema": "schema-markup",
+   "seo-geo": "ai-seo",
+   "seo-content": "eeat-signals",
+   "seo-competitor-pages": "competitors",
+   "seo-google": "blog-google",
+   "seo-technical": "site-crawlability",
+   "seo-plan": "seo-strategy",
+   "seo-local": "local-seo",
+   "seo-sitemap": "xml-sitemap",
+   "seo-page": "seo-audit",
+   "seo-programmatic": "programmatic-seo",
+   "seo-image-gen": "blog-image"
+  },
+  "romeoseo/seo-skills": {
+   "ecommerce-seo-audit": "seo-ecommerce",
+   "ai-search-visibility": "ai-seo",
+   "best-of-list-inclusion": "link-building",
+   "ai-agent-readiness": "seo-agentic",
+   "youtube-for-ai-answers": "ai-seo",
+   "reviews-for-ai-answers": "ai-seo",
+   "chatgpt-business-profile": "ai-seo",
+   "seo-change-monitor": "seo-drift",
+   "keyword-cannibalization-check": "blog-cannibalization",
+   "technical-seo-audit": "seo-audit",
+   "hreflang-international": "seo-hreflang",
+   "internal-linking-plan": "internal-links",
+   "local-seo-audit": "local-seo",
+   "ai-brand-facts": "ai-seo",
+   "ai-traffic-analytics": "analytics",
+   "site-migration-check": "site-migration"
+  },
+  "afeezadebayo/technical-seo-skills": {
+   "robots-directives": "robots-txt",
+   "internal-linking": "internal-links",
+   "faceted-navigation-parameters": "faceted-navigation",
+   "crawlability-indexation-audit": "indexing",
+   "xml-sitemaps": "xml-sitemap",
+   "canonicalization": "canonical-tag",
+   "javascript-seo": "rendering-strategies",
+   "structured-data": "schema-markup",
+   "technical-seo-audit": "seo-audit",
+   "lcp-optimisation": "core-web-vitals",
+   "inp-optimisation": "core-web-vitals",
+   "cls-optimisation": "core-web-vitals"
+  }
+ },
+ "not_skills": [
+  "ai-catalog",
+  "ai-input",
+  "ai-train",
+  "answer-first",
+  "awesome-mcp-list",
+  "awesome-mcp-lists",
+  "blog-footer-cta",
+  "blog-researcher",
+  "blog-reviewer",
+  "blog-seo",
+  "blog-translator",
+  "blog-writer",
+  "case-sensitive",
+  "co-marketing",
+  "cold-email",
+  "community-forum",
+  "community-marketing",
+  "competitor-profiling",
+  "content-image",
+  "content-language",
+  "content-signal",
+  "conversion-tracking",
+  "copy-editing",
+  "data-driven",
+  "dev-browser",
+  "distribution-channels",
+  "domain-architecture",
+  "domain-selection",
+  "free-tools",
+  "google-ads",
+  "highest-trust-per-effort",
+  "influencer-marketing",
+  "last-click",
+  "lead-magnets",
+  "link-name",
+  "linkedin-posts",
+  "marketing-loops",
+  "medium-posts",
+  "multi-domain-brand-seo",
+  "non-deterministic",
+  "non-fatal",
+  "paid-ads-strategy",
+  "pmf-strategy",
+  "public-apis",
+  "rebranding-strategy",
+  "reddit-posts",
+  "research-sources",
+  "sales-enablement",
+  "semantic-cluster-engine",
+  "seo-check",
+  "seo-dataforseo",
+  "seo-performance",
+  "seo-visual",
+  "toolsdk-mcp-registry",
+  "twitter-x-posts",
+  "video-marketing",
+  "web-design",
+  "youtube-seo"
+ ]
+}

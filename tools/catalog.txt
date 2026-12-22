@@ -1,0 +1,118 @@
+# Start here
+seo | Picks the right skill for a broad request and holds the shared helper programs
+seo-strategy | Plans and prioritises SEO work into a roadmap
+seo-audit | Finds what is wrong with a site and what to fix first
+google-update-recovery | Traffic drops, core and spam updates, manual actions, disavow decisions, reconsideration requests
+
+# AI search (GEO, AEO)
+ai-seo | Getting cited in ChatGPT, Perplexity, Gemini, AI Overviews and AI Mode
+blog-geo | Scores one article for how easily AI systems can cite it
+ai-shopping-visibility | Getting products into AI shopping answers
+local-ai-visibility | Getting a local business recommended by AI assistants
+seo-agentic | Whether AI agents can read and use a site: llms.txt, Content-Signal, WebMCP
+entity-seo | Brand, product and author recognition, Knowledge Panel
+featured-snippet | Position zero and People Also Ask
+serp-features | Which result features a query shows and which are worth chasing
+
+# Research and planning
+keyword-research | Discovery, intent clustering, opportunity and page mapping
+seo-cluster | Hub-and-spoke plans built from real result-page overlap
+seo-sxo | Why a page that looks optimised still ranks badly: intent and page-type mismatch
+content-strategy | What content to make and why
+competitors | Comparison and alternative pages
+site-architecture | Page hierarchy, navigation and structure
+programmatic-seo | Useful pages at scale from templates and data
+blog-strategy | Blog positioning, audience and topic plan
+blog-taxonomy | Tags and categories
+blog-cluster | Plans and writes a whole blog topic cluster
+blog-calendar | Editorial calendar
+
+# On-page
+title-tag | Title tags
+meta-description | Meta descriptions
+heading-structure | H1 to H6
+page-metadata | Full metadata audit across a site
+open-graph | Link previews on Facebook, LinkedIn and messaging apps
+twitter-cards | Link previews on X
+url-structure | URL design
+canonical-tag | Duplicate URLs and canonicals
+internal-links | Orphan pages, anchors, link equity
+content-optimization | Improving existing copy for search
+schema-markup | JSON-LD, with current rich result rules
+eeat-signals | Experience, expertise, authority and trust
+
+# Technical
+site-crawlability | Crawl access and crawl budget
+log-file-analysis | What Googlebot and AI crawlers really fetch, from server logs
+indexing | Pages missing from Google
+robots-txt | Crawler rules, AI crawlers included
+xml-sitemap | Sitemaps
+redirects-status-codes | Redirect maps, chains, 404, 410, soft 404 and 5xx
+faceted-navigation | Filters, sorting, pagination and URL parameters
+site-migration | Domain moves, redesigns, platform and URL changes
+core-web-vitals | LCP, INP and CLS
+mobile-friendly | Mobile-first indexing
+rendering-strategies | SSR, SSG and JavaScript SEO
+indexnow | Instant URL notices to Bing and others
+
+# Ecommerce and local
+seo-ecommerce | Product pages, product schema, Shopping
+seo-shopify | Full crawl of a Shopify store you run
+local-seo | Google Business Profile, citations, reviews
+seo-maps | Geo-grid rankings and map competitor data
+
+# International
+seo-hreflang | Hreflang audit and generation
+blog-multilingual | One post in several languages in one go
+blog-localize | Cultural adaptation
+blog-translate | SEO-aware translation
+blog-locale-audit | Checks translated content for gaps
+
+# Media and accessibility
+seo-images | Image SEO and performance
+video-optimization | Video indexing and VideoObject
+accessibility | WCAG 2.2
+blog-image | AI images for posts
+blog-chart | Inline SVG charts
+blog-audio | Audio versions of posts
+
+# Off-page
+link-building | Earning links and mentions, with the risk of each tactic
+seo-backlinks | Analysing a link profile
+public-relations | Press and media coverage
+directory-submissions | Startup, AI, MCP and review directories
+parasite-seo | Publishing on third-party sites within Google's rules
+
+# Content production
+copywriting | Marketing page copy
+seo-content-brief | Briefs for any page type
+blog | Runs the whole blog pipeline
+blog-write | New articles
+blog-outline | Outlines from what already ranks
+blog-brief | Blog post briefs
+blog-rewrite | Improving old posts
+blog-repurpose | Posts into social, email and video
+blog-persona | Writing personas
+blog-brand | Brand and voice context
+blog-style | Learns a writing style from samples
+blog-flow | FLOW framework prompts
+blog-discourse | What people are saying about a topic now
+blog-notebooklm | Answers from your NotebookLM sources
+
+# Content checks
+seo-drift | Baselines, and what changed after a release
+blog-decay | Posts losing traffic, and what to refresh first
+blog-audit | Whole-blog health
+blog-seo-check | Pass or fail check before publishing
+blog-analyze | 100-point post score
+blog-cannibalization | Posts competing with each other
+blog-factcheck | Checks claims against their cited sources
+blog-schema | Schema for posts
+blog-google | PageSpeed, CrUX, Search Console and GA4 data
+
+# Measurement and conversion
+google-search-console | Reading Search Console and its API
+analytics | Tracking setup
+attribution | Which marketing drives sales
+ab-testing | Experiments
+cro | More conversions from a page
